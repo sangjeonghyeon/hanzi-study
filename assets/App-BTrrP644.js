@@ -1,4 +1,4 @@
-import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s as u,t as d,u as f}from"./index-BOtPH9kc.js";var p=i(),m=c(),h=class e extends Error{constructor(t=`FSRS Error`){super(t),this.name=`FSRSError`,Error.captureStackTrace?.(this,e)}},g=class e extends h{constructor(t){super(t),this.name=`FSRSValidationError`,Error.captureStackTrace?.(this,e)}};function _(e,t,n){return Math.min(Math.max(e,t),n)}function v(e,t){let n=10**t;return Math.round(e*n)/n}function y(e){if(!Array.isArray(e))return!1;for(let t of e)if(typeof t!=`number`||!Number.isFinite(t))return!1;return!0}function b(e){return!!e&&!Array.isArray(e)&&typeof e==`object`}function x(e){return Number.isFinite(e)}Object.freeze(Object.create(null));function S(e){return{"~standard":{version:1,vendor:`@open-spaced-repetition/srs-kit`,validate:e},parse(t){let n=e(t);if(n.issues)throw new C(n.issues);return n.value},safeParse(t){let n=e(t);return n.issues?{success:!1,issues:n.issues}:{success:!0,data:n.value}}}}var C=class e extends Error{issues;constructor(t){super(t.map(e=>e.message).join(`
+import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s as u,t as d,u as f}from"./index-BWWJYlqR.js";var p=i(),m=c(),h=class e extends Error{constructor(t=`FSRS Error`){super(t),this.name=`FSRSError`,Error.captureStackTrace?.(this,e)}},g=class e extends h{constructor(t){super(t),this.name=`FSRSValidationError`,Error.captureStackTrace?.(this,e)}};function _(e,t,n){return Math.min(Math.max(e,t),n)}function v(e,t){let n=10**t;return Math.round(e*n)/n}function y(e){if(!Array.isArray(e))return!1;for(let t of e)if(typeof t!=`number`||!Number.isFinite(t))return!1;return!0}function b(e){return!!e&&!Array.isArray(e)&&typeof e==`object`}function x(e){return Number.isFinite(e)}Object.freeze(Object.create(null));function S(e){return{"~standard":{version:1,vendor:`@open-spaced-repetition/srs-kit`,validate:e},parse(t){let n=e(t);if(n.issues)throw new C(n.issues);return n.value},safeParse(t){let n=e(t);return n.issues?{success:!1,issues:n.issues}:{success:!0,data:n.value}}}}var C=class e extends Error{issues;constructor(t){super(t.map(e=>e.message).join(`
 `)),this.name=`SRSSchemaError`,this.issues=t,Error?.captureStackTrace?.(this,e)}},w=S(e=>{if(!b(e))return{issues:[{message:`Expected fractional days config`}]};let t=e.fractionalDays!==void 0&&e.fractionalDays;return typeof t==`boolean`?{value:{fractionalDays:t}}:{issues:[{message:`Expected fractionalDays to be a boolean`}]}}),T=Object.freeze({Manual:0,Again:1,Hard:2,Good:3,Easy:4});Object.freeze([T.Manual,T.Again,T.Hard,T.Good,T.Easy]),Object.freeze([T.Again,T.Hard,T.Good,T.Easy]);var E=Object.freeze({New:0,Learning:1,Review:2,Relearning:3});Object.freeze([E.New,E.Learning,E.Review,E.Relearning]);var D=S(e=>typeof e==`object`&&e&&x(e.stability)&&x(e.difficulty)?{value:{stability:e.stability,difficulty:e.difficulty}}:{issues:[{message:`Expected FSRS memory state`}]}),O=.5;Object.freeze({sMin:.01,sMax:36500,dMin:1,dMax:10}),Object.freeze([.40255,1.18385,3.173,15.69105,7.1949,.5345,1.4604,.0046,1.54575,.1192,1.01925,1.9395,.11,.29605,2.2698,.2315,2.9898,.51655,.6621]);var k=Object.freeze({sMin:.001,sMax:36500,dMin:1,dMax:10}),A=Object.freeze([.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542]),j=(e,t=!0)=>[[k.sMin,100],[k.sMin,100],[k.sMin,100],[k.sMin,100],[k.dMin,k.dMax],[.001,4],[.001,4],[.001,.75],[0,4.5],[0,.8],[.001,3.5],[.001,5],[.001,.25],[.001,.9],[0,4],[0,1],[1,6],[0,e],[0,e],[t?.01:0,.8],[.1,.8]],M=(e,t=0,n=!0)=>{let r=j(2,n).slice(0,e.length);if(Math.max(0,t)>1&&e.length>=19){let n=_(e[11]||0,r[11][0],r[11][1]),i=_(e[13]||0,r[13][0],r[13][1]),a=_(e[14]||0,r[14][0],r[14][1]),o=-(Math.log(n)+Math.log(2**i-1)+a*.3)/t,s=_(v(Math.sqrt(Math.max(o,0)),8),.01,2);r[17]=[r[17][0],s],r[18]=[r[18][0],s]}return r.map(([t,n],r)=>_(e[r]||0,t,n))},N=(e,t=0,n=!0)=>{let r=M(Array.from(e),t,n);if(!(e.length===A.length&&r.every((t,n)=>t===e[n])))throw new g(`Expected FSRS6 weights within model bounds.`);return e},P=e=>{if(!Array.isArray(e)||e.length===0)return[...A];switch(e.length){case 21:return Array.from(e);case 19:return Array.from(e).concat([0,O]);case 17:{let t=Array.from(e);return t[4]=+(t[5]*2+t[4]).toFixed(8),t[5]=+(Math.log(t[5]*3+1)/3).toFixed(8),t[6]=+(t[6]+.5).toFixed(8),t.concat([0,0,0,O])}default:throw new g(`Invalid parameters length "${e.length}", expected 17, 19 or 21.`)}},F=S(e=>b(e)&&y(e.weights)&&typeof e.enableShortTerm==`boolean`&&typeof e.numRelearningSteps==`number`&&Number.isSafeInteger(e.numRelearningSteps)&&e.numRelearningSteps>=0?{value:{weights:e.weights,enableShortTerm:e.enableShortTerm,numRelearningSteps:e.numRelearningSteps}}:{issues:[{message:`Expected FSRS6 config`}]}),I=e=>{let t=typeof e==`number`?-e:-e[20];return{decay:t,factor:v(Math.exp(t**-1*Math.log(.9))-1,8)}},L=class{weights;enableShortTerm;bounds;decayWeight=NaN;decay=0;factor=0;forgetting_curve;constructor(e,t,n){if(this.weights=e,this.enableShortTerm=t,this.bounds=n,!Array.isArray(e)||e.length!==21)throw new g(`FSRS6Algorithm requires exactly 21 weights, but received ${e?.length}`);this.forgetting_curve=(e,t)=>{let{decay:n,factor:r}=this.getDecayFactor();return v((1+r*e/t)**+n,8)}}getDecayFactor(){let e=this.weights[20];if(e!==this.decayWeight){let{decay:t,factor:n}=I(e);this.decayWeight=e,this.decay=t,this.factor=n}return{decay:this.decay,factor:this.factor}}init_stability(e){return _(this.weights[e-1],this.bounds.sMin,this.bounds.sMax)}init_difficulty(e){let t=this.weights;return v(t[4]-Math.exp((e-1)*t[5])+1,8)}next_interval(e,t){if(!Number.isFinite(t)||t<=0||t>1)throw new g(`Desired retention rate should be in the range (0,1]`);let{decay:n,factor:r}=this.getDecayFactor();return Math.max(Math.round(e/r*(t**(1/n)-1)),1)}linear_damping(e,t){return v(e*(10-t)/9,8)}next_difficulty(e,t){let n=-this.weights[6]*(t-3),r=e+this.linear_damping(n,e);return _(this.mean_reversion(this.init_difficulty(T.Easy),r),1,10)}mean_reversion(e,t){let n=this.weights;return v(n[7]*e+(1-n[7])*t,8)}next_recall_stability(e,t,n,r){let i=this.weights,a=T.Hard===r?i[15]:1,o=T.Easy===r?i[16]:1;return v(_(t*(1+Math.exp(i[8])*(11-e)*t**+-i[9]*(Math.exp((1-n)*i[10])-1)*a*o),this.bounds.sMin,this.bounds.sMax),8)}next_forget_stability(e,t,n){let r=this.weights;return v(_(r[11]*e**+-r[12]*((t+1)**+r[13]-1)*Math.exp((1-n)*r[14]),this.bounds.sMin,this.bounds.sMax),8)}next_short_term_stability(e,t){let n=this.weights,r=e**+-n[19]*Math.exp(n[17]*(t-3+n[18]));return v(_(e*(t>=T.Hard?Math.max(r,1):r),this.bounds.sMin,this.bounds.sMax),8)}next_state(e,t,n,r){let{difficulty:i,stability:a}=e??{difficulty:0,stability:0};if(t<0)throw new g(`Invalid delta_t "${t}"`);if(n<0||n>4)throw new g(`Invalid grade "${n}"`);if(n===T.Manual)return{difficulty:i,stability:a};let o=n;if(i===0&&a===0)return{difficulty:_(this.init_difficulty(o),1,10),stability:this.init_stability(o)};if(i<1||a<this.bounds.sMin)throw new g(`Invalid memory state { difficulty: ${i}, stability: ${a} }`);let s=this.weights,c;if(r=typeof r==`number`?r:this.forgetting_curve(t,a),t===0&&this.enableShortTerm)c=this.next_short_term_stability(a,o);else if(n===1){let e=this.next_forget_stability(i,a,r),[t,n]=[0,0];this.enableShortTerm&&(t=s[17],n=s[18]),c=_(v(a/Math.exp(t*n),8),this.bounds.sMin,e)}else c=this.next_recall_stability(i,a,r,o);return{difficulty:this.next_difficulty(i,o),stability:c}}},R=e=>{let t=k,n=new L(e.weights,e.enableShortTerm,k),r=({memoryState:e,rating:t,elapsedDays:r,retrievability:i})=>n.next_state(e,r,t,i);return{config:e,bounds:t,algorithm:n,step:r,nextInterval:(e,t)=>n.next_interval(e.stability,t),forgettingCurve:(e,t)=>n.forgetting_curve(t,e.stability),forward:({history:e,initialState:t})=>{let n=[],i=t||null;for(let t of e)i=r({memoryState:i,rating:t.rating,elapsedDays:t.deltaT}),n.push(i);return n}}},z={name:`fsrs-6`,schema:{config:F,memoryState:D},defaultValue:{memoryState(){return{stability:0,difficulty:0}}},create({config:e,migrate:t=!0,clip:n=!0,check:r=!0,bypass:i=!1}){if(i)return R(e);let a=t?P(e.weights):e.weights;n&&Array.isArray(a)&&(a=M(a,e.numRelearningSteps,e.enableShortTerm)),r&&N(a,e.numRelearningSteps,e.enableShortTerm);let o=F.parse({weights:a,enableShortTerm:e.enableShortTerm,numRelearningSteps:e.numRelearningSteps});return R(Object.freeze(o))}};function ee(e,t,n,r){let i=0,a=0;for(let{itemId:n,attempts:r,wrong:o}of t)e.has(n)&&r!==0&&(i++,a+=(r-o)/r);return{points:i>0&&n>0&&r!==null?Math.round(a/n*r):null,answeredWords:i}}function B({goal:e,levels:t,topics:n,onChange:r}){let i=Math.round(e.conversationShare*100),a=t.map(({level:e,words:t,total:n})=>m.jsxs(`option`,{value:e,children:[e,`급`,t<n?` (일부 ${t}/${n})`:``]},e)),o=e.topics??[];return m.jsxs(`section`,{className:`card stack`,"aria-labelledby":`goal-title`,children:[m.jsx(`h2`,{id:`goal-title`,children:`어디까지 배워 볼까요?`}),m.jsxs(`label`,{className:`row`,children:[m.jsx(`span`,{children:`시작 급수`}),m.jsx(`select`,{value:e.startHsk,onChange:t=>{let n=Number(t.target.value);r({...e,startHsk:n,targetHsk:Math.max(n,e.targetHsk)})},children:a})]}),m.jsxs(`label`,{className:`row`,children:[m.jsx(`span`,{children:`목표 급수`}),m.jsx(`select`,{value:e.targetHsk,onChange:t=>{let n=Number(t.target.value);r({...e,targetHsk:n,startHsk:Math.min(e.startHsk,n)})},children:a})]}),m.jsxs(`label`,{children:[m.jsxs(`span`,{className:`row`,children:[m.jsx(`span`,{children:`새 단어 비율`}),m.jsxs(`strong`,{children:[`HSK `,100-i,`% · 회화 `,i,`%`]})]}),m.jsx(`input`,{type:`range`,min:0,max:100,step:10,value:i,"aria-valuetext":`HSK ${100-i}%, 회화 ${i}%`,onChange:t=>r({...e,conversationShare:Number(t.target.value)/100})})]}),m.jsxs(`label`,{className:`row`,children:[m.jsx(`span`,{children:`사자성어·관용구 섞기`}),m.jsxs(`select`,{value:Math.round((e.idiomShare??.1)*100),onChange:t=>r({...e,idiomShare:Number(t.target.value)/100}),children:[m.jsx(`option`,{value:0,children:`끄기`}),m.jsx(`option`,{value:5,children:`조금 (5%)`}),m.jsx(`option`,{value:10,children:`보통 (10%)`}),m.jsx(`option`,{value:20,children:`많이 (20%)`})]})]}),m.jsxs(`fieldset`,{className:`plain`,children:[m.jsxs(`legend`,{children:[`궁금한 회화 주제 `,m.jsx(`span`,{className:`muted`,children:`(고르지 않으면 모두)`})]}),m.jsx(`div`,{className:`chips`,children:n.map(t=>m.jsxs(`label`,{className:`chip`,children:[m.jsx(`input`,{type:`checkbox`,checked:o.includes(t.id),onChange:n=>r({...e,topics:n.target.checked?[...o,t.id]:o.filter(e=>e!==t.id)})}),t.title]},t.id))})]})]})}var V=Array.from({length:24},(e,t)=>t),H=e=>new Date(e).toLocaleString(`ko-KR`,{month:`long`,day:`numeric`,hour:`numeric`,minute:`2-digit`});function te(){let e=f(),r=n(),{settings:i,permission:a,worksWhenClosed:o,nextAt:c}=p.useSyncExternalStore(e.subscribe,e.getView),{attended:l,percent:u}=p.useSyncExternalStore(r.subscribe,r.getView);p.useEffect(()=>e.start(),[e]);let d=a&&a!==`granted`&&(i.enabled||a!==`prompt`)?s[a]:null;return m.jsxs(`section`,{className:`card stack`,"aria-labelledby":`reminder-title`,children:[m.jsx(`h2`,{id:`reminder-title`,children:`출석 알림`}),m.jsxs(`label`,{className:`option`,children:[m.jsx(`input`,{type:`checkbox`,checked:i.enabled,onChange:t=>void e.setEnabled(t.target.checked)}),`몇 시간마다 학습 권하기`]}),m.jsxs(`label`,{className:`row`,children:[m.jsx(`span`,{children:`간격`}),m.jsx(`select`,{value:i.everyHours,onChange:t=>e.update({everyHours:Number(t.target.value)}),children:t.map(e=>m.jsxs(`option`,{value:e,children:[e,`시간마다`]},e))})]}),m.jsxs(`label`,{className:`row`,children:[m.jsx(`span`,{children:`시작 시각`}),m.jsx(`select`,{value:i.startHour,onChange:t=>e.update({startHour:Number(t.target.value)}),children:V.filter(e=>e<i.endHour).map(e=>m.jsxs(`option`,{value:e,children:[e,`시`]},e))})]}),m.jsxs(`label`,{className:`row`,children:[m.jsx(`span`,{children:`끝 시각`}),m.jsx(`select`,{value:i.endHour,onChange:t=>e.update({endHour:Number(t.target.value)}),children:V.filter(e=>e>i.startHour).map(e=>m.jsxs(`option`,{value:e,children:[e,`시`]},e))})]}),d&&m.jsx(`p`,{role:`alert`,children:d}),m.jsxs(`p`,{className:`muted`,children:[l?`오늘 출석 완료! 오늘은 더 알리지 않아요.`:`오늘 출석 ${u}%`,c!==null&&m.jsxs(m.Fragment,{children:[m.jsx(`br`,{}),`다음 알림: `,H(c)]})]}),m.jsxs(`p`,{className:`muted`,children:[`하루 최대 `,5,`번 보내요.`,` `,o?`앱을 닫아도 울리며, 기기 절전 상태에 따라 조금 늦을 수 있어요. 7일 넘게 앱을 열지 않으면 멈춰요.`:`이 화면(브라우저 탭)이 열려 있을 때만 울려요.`]})]})}var ne=e=>e.map(e=>e.trim()).filter(Boolean).join(`
 `),re=ne([`
 4/4|爱情|ài qíng|사랑;애정|他们的爱情很美|tā men de ài qíng hěn měi|그들의 사랑은 아름답다
@@ -128,7 +128,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|大自然|dà zì rán|대자연|我喜欢大自然|wǒ xǐ huan dà zì rán|나는 자연을 좋아한다
 4/4|待|dāi|머물다|我想在家待一天|wǒ xiǎng zài jiā dāi yì tiān|나는 집에 하루 있고 싶다
 4/4|大夫|dài fu|의사|大夫让我多休息|dài fu ràng wǒ duō xiū xi|의사가 나에게 푹 쉬라고 했다
-4/4|袋子|dài zi|주머니;봉투|请给我一个袋子|qǐng gěi wǒ yī gè dài zǐ|봉투 하나 주세요
+4/4|袋子|dài zi|주머니;봉투|请给我一个袋子|qǐng gěi wǒ yī gè dài zi|봉투 하나 주세요
 4/4|单位|dān wèi|직장;기관;단위|我们单位很远|wǒ men dān wèi hěn yuǎn|우리 직장은 멀다
 4/4|当|dāng|~이 되다;~할 때|我长大想当老师|wǒ zhǎng dà xiǎng dāng lǎo shī|나는 커서 선생님이 되고 싶다
 4/4|当时|dāng shí|당시;그때|当时我不在家|dāng shí wǒ bú zài jiā|그때 나는 집에 없었다
@@ -418,7 +418,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|咳嗽|ké sou|기침하다;기침|我有点儿咳嗽。|wǒ yǒu diǎnr ké sou|기침이 좀 나요.
 4/4|可惜|kě xī|아쉽다;아깝다|你不能来，太可惜了。|nǐ bù néng lái tài kě xī le|못 온다니 너무 아쉬워요.
 4/4|克|kè|그램(g)|请给我五百克牛肉。|qǐng gěi wǒ wǔ bǎi kè niú ròu|소고기 500그램 주세요.
-4/4|客气|kè qi|예의를 차리다;사양하다|别客气。|bié kè qì|사양하지 마세요.
+4/4|客气|kè qi|예의를 차리다;사양하다|别客气。|bié kè qi|사양하지 마세요.
 4/4|客厅|kè tīng|거실|爸爸在客厅看电视。|bà ba zài kè tīng kàn diàn shì|아빠는 거실에서 TV를 봐요.
 4/4|课程|kè chéng|교과 과정;수업|这个课程很有用。|zhè ge kè chéng hěn yǒu yòng|이 수업은 유용해요.
 4/4|课堂|kè táng|교실;수업 (시간)|课堂上要认真听。|kè táng shàng yào rèn zhēn tīng|수업 시간에는 열심히 들어야 해요.
@@ -659,12 +659,12 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|适应|shì yìng|적응하다|我适应了新生活。|wǒ shì yìng le xīn shēng huó|나는 새 생활에 적응했다.
 4/4|收费|shōu fèi|요금을 받다;요금|这里停车收费。|zhè lǐ tíng chē shōu fèi|여기는 주차가 유료이다.
 4/4|收入|shōu rù|수입;소득|他的收入很高。|tā de shōu rù hěn gāo|그의 수입은 높다.
-4/4|收拾|shōu shi|정리하다;치우다|我在收拾房间。|wǒ zài shōu shí fáng jiān|나는 방을 치우고 있다.
+4/4|收拾|shōu shi|정리하다;치우다|我在收拾房间。|wǒ zài shōu shi fáng jiān|나는 방을 치우고 있다.
 4/4|收听|shōu tīng|청취하다;듣다|他喜欢收听广播。|tā xǐ huan shōu tīng guǎng bō|그는 라디오 듣기를 좋아한다.
 4/4|首|shǒu|(노래·시를 세는) 곡, 수;머리|我唱一首歌。|wǒ chàng yī shǒu gē|나는 노래 한 곡을 부른다.
 4/4|首都|shǒu dū|수도|首尔是韩国的首都。|shǒu ěr shì hán guó de shǒu dū|서울은 한국의 수도이다.
 4/4|首先|shǒu xiān|먼저;우선|首先，请坐下。|shǒu xiān qǐng zuò xià|먼저 앉아 주세요.
-4/4|受不了|shòu bù liǎo|견딜 수 없다;참을 수 없다|天气热得受不了。|tiān qì rè dé shòu bù liǎo|날씨가 견딜 수 없이 덥다.
+4/4|受不了|shòu bù liǎo|견딜 수 없다;참을 수 없다|天气热得受不了。|tiān qì rè de shòu bù liǎo|날씨가 견딜 수 없이 덥다.
 4/4|受伤|shòu shāng|다치다;부상을 입다|他的脚受伤了。|tā de jiǎo shòu shāng le|그는 발을 다쳤다.
 4/4|售票员|shòu piào yuán|매표원;승무원|售票员给了我一张票。|shòu piào yuán gěi le wǒ yī zhāng piào|매표원이 나에게 표 한 장을 주었다.
 4/4|输|shū|지다;패하다;운송하다|我们队输了。|wǒ men duì shū le|우리 팀이 졌다.
@@ -686,7 +686,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|死|sǐ|죽다;~해 죽겠다|我的花死了。|wǒ de huā sǐ le|내 꽃이 죽었다.
 4/4|速度|sù dù|속도|车的速度很快。|chē de sù dù hěn kuài|차의 속도가 빠르다.
 4/4|塑料|sù liào|플라스틱|这是塑料杯子。|zhè shì sù liào bēi zi|이것은 플라스틱 컵이다.
-4/4|酸|suān|시다;(몸이) 쑤시다|这个橘子很酸。|zhè ge jú zǐ hěn suān|이 귤은 매우 시다.
+4/4|酸|suān|시다;(몸이) 쑤시다|这个橘子很酸。|zhè ge jú zi hěn suān|이 귤은 매우 시다.
 4/4|酸奶|suān nǎi|요구르트|我每天喝酸奶。|wǒ měi tiān hē suān nǎi|나는 매일 요구르트를 마신다.
 4/4|算|suàn|계산하다;~인 셈이다|请算一下多少钱。|qǐng suàn yī xià duō shǎo qián|얼마인지 계산해 주세요.
 4/4|随便|suí biàn|마음대로;아무렇게나|你随便坐。|nǐ suí biàn zuò|편한 데 앉으세요.
@@ -783,16 +783,16 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|相互|xiāng hù|서로;상호|我们要相互帮助。|wǒ men yào xiāng hù bāng zhù|우리는 서로 도와야 한다.
 4/4|相同|xiāng tóng|서로 같다|他们的年龄相同。|tā men de nián líng xiāng tóng|그들은 나이가 같다.
 4/4|香|xiāng|향기롭다;맛있다|这朵花很香。|zhè duǒ huā hěn xiāng|이 꽃은 향기롭다.
-4/4|详细|xiáng xì|상세하다;자세하다|请说得详细一点。|qǐng shuō dé xiáng xì yī diǎn|좀 더 자세히 말해 주세요.
+4/4|详细|xiáng xì|상세하다;자세하다|请说得详细一点。|qǐng shuō de xiáng xì yī diǎn|좀 더 자세히 말해 주세요.
 4/4|响|xiǎng|소리가 나다;(소리가) 크다|手机响了。|shǒu jī xiǎng le|휴대폰이 울렸다.
 4/4|想法|xiǎng fǎ|생각;의견|我有一个想法。|wǒ yǒu yī gè xiǎng fǎ|나에게 생각이 하나 있다.
 4/4|项|xiàng|(항목을 세는) 가지, 건;항목|这是一项重要的工作。|zhè shì yī xiàng zhòng yào de gōng zuò|이것은 중요한 업무이다.
-4/4|消息|xiāo xi|소식;정보|我有一个好消息。|wǒ yǒu yī gè hǎo xiāo xī|좋은 소식이 하나 있다.
+4/4|消息|xiāo xi|소식;정보|我有一个好消息。|wǒ yǒu yī gè hǎo xiāo xi|좋은 소식이 하나 있다.
 4/4|小吃|xiǎo chī|간식;간단한 음식|这里的小吃很有名。|zhè lǐ de xiǎo chī hěn yǒu míng|이곳의 간식은 유명하다.
-4/4|小伙子|xiǎo huǒ zi|젊은이;청년|那个小伙子很高。|nà ge xiǎo huǒ zǐ hěn gāo|저 청년은 키가 크다.
+4/4|小伙子|xiǎo huǒ zi|젊은이;청년|那个小伙子很高。|nà ge xiǎo huǒ zi hěn gāo|저 청년은 키가 크다.
 4/4|小说|xiǎo shuō|소설|我在看小说。|wǒ zài kàn xiǎo shuō|나는 소설을 읽고 있다.
 4/4|小组|xiǎo zǔ|소그룹;조|我们小组有五个人。|wǒ men xiǎo zǔ yǒu wǔ gè rén|우리 조는 다섯 명이다.
-4/4|笑话|xiào hua|농담;우스운 이야기|他讲了一个笑话。|tā jiǎng le yī gè xiào huà|그는 농담을 하나 했다.
+4/4|笑话|xiào hua|농담;우스운 이야기|他讲了一个笑话。|tā jiǎng le yī gè xiào hua|그는 농담을 하나 했다.
 4/4|效果|xiào guǒ|효과|这个药效果很好。|zhè ge yào xiào guǒ hěn hǎo|이 약은 효과가 좋다.
 4/4|心|xīn|마음;심장|她的心很好。|tā de xīn hěn hǎo|그녀는 마음씨가 좋다.
 4/4|心情|xīn qíng|기분;마음|今天我心情很好。|jīn tiān wǒ xīn qíng hěn hǎo|오늘 나는 기분이 좋다.
@@ -801,7 +801,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|信息|xìn xī|정보;메시지|我给你发信息。|wǒ gěi nǐ fā xìn xī|너에게 메시지를 보낼게.
 4/4|信心|xìn xīn|자신감;확신|我对自己有信心。|wǒ duì zì jǐ yǒu xìn xīn|나는 스스로에게 자신이 있다.
 4/4|兴奋|xīng fèn|흥분하다;신나다|孩子们很兴奋。|hái zi men hěn xīng fèn|아이들이 신이 났다.
-4/4|星星|xīng xing|별|天上有很多星星。|tiān shàng yǒu hěn duō xīng xīng|하늘에 별이 많다.
+4/4|星星|xīng xing|별|天上有很多星星。|tiān shàng yǒu hěn duō xīng xing|하늘에 별이 많다.
 4/4|醒|xǐng|깨다;깨어나다|我早上六点醒了。|wǒ zǎo shàng liù diǎn xǐng le|나는 아침 6시에 깼다.
 4/4|幸福|xìng fú|행복하다;행복|他们很幸福。|tā men hěn xìng fú|그들은 행복하다.
 4/4|性|xìng|성별;성질|这个工作有重要性。|zhè ge gōng zuò yǒu zhòng yào xìng|이 일은 중요성이 있다.
@@ -840,15 +840,15 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|叶子|yè zi|잎;잎사귀|叶子黄了。|yè zi huáng le|잎이 노래졌다.
 4/4|夜|yè|밤|昨天夜里下雨了。|zuó tiān yè lǐ xià yǔ le|어젯밤에 비가 왔다.
 4/4|夜晚|yè wǎn|밤;야간|夏天的夜晚很安静。|xià tiān de yè wǎn hěn ān jìng|여름밤은 조용하다.
-4/4|一切|yí qiè|모든 것;일체|一切都很好。|yī qiè dōu hěn hǎo|모든 것이 다 좋다.
-4/4|一生|yì shēng|일생;평생|他一生很幸福。|tā yī shēng hěn xìng fú|그의 일생은 행복했다.
+4/4|一切|yī qiè|모든 것;일체|一切都很好。|yī qiè dōu hěn hǎo|모든 것이 다 좋다.
+4/4|一生|yī shēng|일생;평생|他一生很幸福。|tā yī shēng hěn xìng fú|그의 일생은 행복했다.
 4/4|已|yǐ|이미;벌써|问题已解决。|wèn tí yǐ jiě jué|문제는 이미 해결되었다.
 4/4|以内|yǐ nèi|이내|请在三天以内回答。|qǐng zài sān tiān yǐ nèi huí dá|3일 이내에 답해 주세요.
 4/4|艺术|yì shù|예술|我喜欢艺术。|wǒ xǐ huan yì shù|나는 예술을 좋아한다.
 4/4|意见|yì jiàn|의견;불만|你有什么意见？|nǐ yǒu shén me yì jiàn|무슨 의견이 있나요?
 4/4|因此|yīn cǐ|그러므로;이 때문에|他病了，因此没来。|tā bìng le yīn cǐ méi lái|그는 아파서 오지 않았다.
 4/4|引起|yǐn qǐ|일으키다;야기하다|这件事引起了我的注意。|zhè jiàn shì yǐn qǐ le wǒ de zhù yì|이 일은 내 주의를 끌었다.
-4/4|印象|yìn xiàng|인상|他给我的印象很好。|tā gěi wǒ de yìn xiàng hěn hǎo|그의 인상은 좋았다.
+4/4|印象|yìn xiàng|인상|他给我的印象很好。|tā gěi wǒ de yìn xiàng hěn hǎo|그에 대한 내 인상은 좋았다.
 4/4|赢|yíng|이기다|我们赢了。|wǒ men yíng le|우리가 이겼다.
 4/4|赢得|yíng dé|얻다;획득하다|他赢得了比赛。|tā yíng dé le bǐ sài|그는 경기에서 이겼다.
 4/4|应聘|yìng pìn|(채용에) 지원하다|他去公司应聘。|tā qù gōng sī yìng pìn|그는 회사에 지원하러 갔다.
@@ -936,7 +936,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|重点|zhòng diǎn|중점;핵심|这是学习的重点。|zhè shì xué xí de zhòng diǎn|이것은 학습의 핵심이다.
 4/4|重视|zhòng shì|중시하다|他很重视健康。|tā hěn zhòng shì jiàn kāng|그는 건강을 중시한다.
 4/4|周围|zhōu wéi|주위;주변|学校周围有很多商店。|xué xiào zhōu wéi yǒu hěn duō shāng diàn|학교 주변에 상점이 많다.
-4/4|主意|zhǔ yi|생각;아이디어|这是个好主意。|zhè shì gè hǎo zhǔ yì|좋은 생각이야.
+4/4|主意|zhǔ yi|생각;아이디어|这是个好主意。|zhè shì gè hǎo zhǔ yi|좋은 생각이야.
 4/4|祝|zhù|빌다;축원하다|祝你生日快乐！|zhù nǐ shēng rì kuài lè|생일 축하해!
 4/4|祝贺|zhù hè|축하하다|祝贺你考上大学！|zhù hè nǐ kǎo shàng dà xué|대학 합격 축하해!
 4/4|著名|zhù míng|저명하다;유명하다|他是著名作家。|tā shì zhù míng zuò jiā|그는 유명한 작가이다.
@@ -965,9 +965,9 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 4/4|左右|zuǒ yòu|쯤;가량;좌우|他三十岁左右。|tā sān shí suì zuǒ yòu|그는 서른 살 정도이다.
 4/4|作家|zuò jiā|작가|她是一位作家。|tā shì yī wèi zuò jiā|그녀는 작가이다.
 4/4|作品|zuò pǐn|작품|这是他的新作品。|zhè shì tā de xīn zuò pǐn|이것은 그의 새 작품이다.
-4/4|作为|zuò wéi|~로서;행위|作为学生，要好好学习。|zuò wéi xué shēng yào hǎo hào xué xí|학생으로서 열심히 공부해야 한다.
+4/4|作为|zuò wéi|~로서;행위|作为学生，要好好学习。|zuò wéi xué shēng yào hǎo hǎo xué xí|학생으로서 열심히 공부해야 한다.
 4/4|作文|zuò wén|작문;글짓기|今天要写作文。|jīn tiān yào xiě zuò wén|오늘은 작문을 써야 한다.
-4/4|作用|zuò yòng|작용;역할|运动对身体有好作用。|yùn dòng duì shēn tǐ yǒu hǎo zuò yòng|운동은 몸에 좋은 작용을 한다.
+4/4|作用|zuò yòng|작용;역할|运动对身体有很好的作用。|yùn dòng duì shēn tǐ yǒu hěn hǎo de zuò yòng|운동은 몸에 좋은 작용을 한다.
 4/4|作者|zuò zhě|저자;작가|这本书的作者是谁？|zhè běn shū de zuò zhě shì shuí|이 책의 저자는 누구인가요?
 4/4|座|zuò|(산·건물을 세는) 채, 개;자리|前面有一座山。|qián miàn yǒu yī zuò shān|앞에 산이 하나 있다.
 4/4|座位|zuò wèi|좌석;자리|这个座位有人吗？|zhè ge zuò wèi yǒu rén ma|이 자리에 사람 있나요?
@@ -976,7 +976,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 `,`
 5/5|哎|āi|야;어이;아|哎，你看。|āi nǐ kàn|야, 너 봐.
 5/5|哎呀|āi yā|아이고;어머나|哎呀，我忘了。|āi yā wǒ wàng le|아이고, 깜빡했네.
-5/5|唉|āi|에휴;아아|唉，又下雨了。|ài yòu xià yǔ le|에휴, 또 비가 오네.
+5/5|唉|ài|에휴;아아|唉，又下雨了。|ài yòu xià yǔ le|에휴, 또 비가 오네.
 5/5|爱护|ài hù|아끼고 보호하다|请爱护花草。|qǐng ài hù huā cǎo|화초를 아껴 주세요.
 5/5|安|ān|편안하다;설치하다|心里很不安。|xīn lǐ hěn bù ān|마음이 몹시 불안하다.
 5/5|安全带|ān quán dài|안전벨트|请系好安全带。|qǐng xì hǎo ān quán dài|안전벨트를 매 주세요.
@@ -1012,7 +1012,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|背后|bèi hòu|뒤;배후|他站在我背后。|tā zhàn zài wǒ bèi hòu|그는 내 뒤에 서 있다.
 5/5|背景|bèi jǐng|배경|这张照片背景很美。|zhè zhāng zhào piàn bèi jǐng hěn měi|이 사진은 배경이 아름답다.
 5/5|被子|bèi zi|이불|晚上盖好被子。|wǎn shàng gài hǎo bèi zi|밤에 이불을 잘 덮어.
-5/5|本地|běn dì|본지;현지|我是本地人。|wǒ shì běn dì rén|나는 이곳 사람이다.
+5/5|本地|běn dì|이 지역;현지|我是本地人。|wǒ shì běn dì rén|나는 이곳 사람이다.
 5/5|本领|běn lǐng|재주;능력|他的本领很大。|tā de běn lǐng hěn dà|그는 재주가 뛰어나다.
 5/5|本人|běn rén|본인|请本人签字。|qǐng běn rén qiān zì|본인이 서명해 주세요.
 5/5|本质|běn zhì|본질|要看清问题的本质。|yào kàn qīng wèn tí de běn zhì|문제의 본질을 똑똑히 봐야 한다.
@@ -1041,16 +1041,16 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|病房|bìng fáng|병실|病房里很安静。|bìng fáng lǐ hěn ān jìng|병실 안은 조용하다.
 5/5|病情|bìng qíng|병세|他的病情好转了。|tā de bìng qíng hǎo zhuǎn le|그의 병세가 호전되었다.
 5/5|拨打|bō dǎ|전화를 걸다|请拨打这个号码。|qǐng bō dǎ zhè ge hào mǎ|이 번호로 전화하세요.
-5/5|玻璃|bō li|유리|杯子是玻璃做的。|bēi zi shì bō lí zuò de|컵은 유리로 만든 것이다.
+5/5|玻璃|bō li|유리|杯子是玻璃做的。|bēi zi shì bō li zuò de|컵은 유리로 만든 것이다.
 5/5|博物馆|bó wù guǎn|박물관|周末我去博物馆。|zhōu mò wǒ qù bó wù guǎn|주말에 박물관에 간다.
 5/5|补充|bǔ chōng|보충하다|我补充一点。|wǒ bǔ chōng yī diǎn|한 가지 보충하겠습니다.
-5/5|不得了|bù dé liǎo|큰일이다;매우 심하다|今天热得不得了。|jīn tiān rè dé bù dé liǎo|오늘은 더워 죽겠다.
+5/5|不得了|bù dé liǎo|큰일이다;매우 심하다|今天热得不得了。|jīn tiān rè de bù dé liǎo|오늘은 더워 죽겠다.
 5/5|不符|bù fú|맞지 않다|这与事实不符。|zhè yǔ shì shí bù fú|이는 사실과 맞지 않는다.
 5/5|不利|bù lì|불리하다|天气对我们不利。|tiān qì duì wǒ men bù lì|날씨가 우리에게 불리하다.
 5/5|不良|bù liáng|불량하다;나쁘다|要改掉不良习惯。|yào gǎi diào bù liáng xí guàn|나쁜 습관을 고쳐야 한다.
 5/5|不然|bù rán|그렇지 않으면|快走，不然要迟到了。|kuài zǒu bù rán yào chí dào le|빨리 가, 안 그러면 지각해.
-5/5|不幸|bú xìng|불행하다;불행히도|他不幸受伤了。|tā bù xìng shòu shāng le|그는 불행히도 다쳤다.
-5/5|不要紧|bú yào jǐn|괜찮다;문제없다|迟一点不要紧。|chí yī diǎn bù yào jǐn|조금 늦어도 괜찮다.
+5/5|不幸|bù xìng|불행하다;불행히도|他不幸受伤了。|tā bù xìng shòu shāng le|그는 불행히도 다쳤다.
+5/5|不要紧|bù yào jǐn|괜찮다;문제없다|迟一点不要紧。|chí yī diǎn bù yào jǐn|조금 늦어도 괜찮다.
 5/5|不足|bù zú|부족하다|他经验不足。|tā jīng yàn bù zú|그는 경험이 부족하다.
 5/5|步行|bù xíng|걸어가다;보행|步行十分钟就到。|bù xíng shí fēn zhōng jiù dào|걸어서 10분이면 도착한다.
 5/5|采访|cǎi fǎng|취재하다;인터뷰하다|记者正在采访他。|jì zhě zhèng zài cǎi fǎng tā|기자가 그를 인터뷰하고 있다.
@@ -1097,7 +1097,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|车辆|chē liàng|차량|禁止车辆通行。|jìn zhǐ chē liàng tōng xíng|차량 통행 금지.
 5/5|车厢|chē xiāng|객차 칸;차량 칸|我在三号车厢。|wǒ zài sān hào chē xiāng|나는 3호차에 있다.
 5/5|彻底|chè dǐ|철저하다;완전히|房间要彻底打扫。|fáng jiān yào chè dǐ dǎ sǎo|방은 철저히 청소해야 한다.
-5/5|沉|chén|가라앉다;무겁다|这个箱子很沉。|zhè ge xiāng zǐ hěn chén|이 상자는 무겁다.
+5/5|沉|chén|가라앉다;무겁다|这个箱子很沉。|zhè ge xiāng zi hěn chén|이 상자는 무겁다.
 5/5|沉默|chén mò|침묵하다|他沉默了很久。|tā chén mò le hěn jiǔ|그는 오랫동안 침묵했다.
 5/5|称|chēng|부르다;무게를 달다|请称一下重量。|qǐng chēng yī xià zhòng liàng|무게를 달아 주세요.
 5/5|称为|chēng wéi|~라고 부르다|长江被称为母亲河。|cháng jiāng bèi chēng wéi mǔ qīn hé|장강은 어머니 강이라 불린다.
@@ -1119,17 +1119,17 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|乘务员|chéng wù yuán|승무원|乘务员帮了我。|chéng wù yuán bāng le wǒ|승무원이 나를 도와줬다.
 5/5|程度|chéng dù|정도;수준|他的汉语程度很高。|tā de hàn yǔ chéng dù hěn gāo|그의 중국어 수준은 높다.
 5/5|程序|chéng xù|절차;프로그램|请按程序办理。|qǐng àn chéng xù bàn lǐ|절차에 따라 처리하세요.
-5/5|橙子|chéng zi|오렌지|我喜欢吃橙子。|wǒ xǐ huan chī chéng zǐ|나는 오렌지를 좋아한다.
+5/5|橙子|chéng zi|오렌지|我喜欢吃橙子。|wǒ xǐ huan chī chéng zi|나는 오렌지를 좋아한다.
 5/5|池|chí|못;풀장|池里有很多鱼。|chí lǐ yǒu hěn duō yú|못에 물고기가 많다.
 5/5|持续|chí xù|지속하다|雨持续了三天。|yǔ chí xù le sān tiān|비가 사흘간 이어졌다.
 5/5|尺子|chǐ zi|자|借我一把尺子。|jiè wǒ yī bǎ chǐ zi|자 하나 빌려줘.
 5/5|翅膀|chì bǎng|날개|小鸟张开翅膀。|xiǎo niǎo zhāng kāi chì bǎng|작은 새가 날개를 편다.
 5/5|冲|chōng|돌진하다;(물로) 씻어 내다|他冲进了教室。|tā chōng jìn le jiào shì|그는 교실로 뛰어 들어갔다.
-5/5|充分|chōng fèn|충분하다|我们准备得很充分。|wǒ men zhǔn bèi dé hěn chōng fèn|우리는 충분히 준비했다.
+5/5|充分|chōng fèn|충분하다|我们准备得很充分。|wǒ men zhǔn bèi de hěn chōng fèn|우리는 충분히 준비했다.
 5/5|充满|chōng mǎn|가득 차다|她充满信心。|tā chōng mǎn xìn xīn|그녀는 자신감에 차 있다.
 5/5|充值|chōng zhí|충전하다(금액)|我要给手机充值。|wǒ yào gěi shǒu jī chōng zhí|휴대폰 요금을 충전하려 한다.
 5/5|充足|chōng zú|충분하다;넉넉하다|这里阳光充足。|zhè lǐ yáng guāng chōng zú|이곳은 햇빛이 충분하다.
-5/5|虫子|chóng zi|벌레|菜叶上有虫子。|cài yè shàng yǒu chóng zǐ|채소 잎에 벌레가 있다.
+5/5|虫子|chóng zi|벌레|菜叶上有虫子。|cài yè shàng yǒu chóng zi|채소 잎에 벌레가 있다.
 5/5|重复|chóng fù|반복하다;중복되다|请重复一遍。|qǐng chóng fù yī biàn|한 번 더 반복해 주세요.
 5/5|宠物|chǒng wù|반려동물|你养宠物吗？|nǐ yǎng chǒng wù ma|반려동물을 키우니?
 5/5|抽|chōu|뽑다;빼다;(담배) 피우다|请抽一张卡。|qǐng chōu yī zhāng kǎ|카드 한 장 뽑으세요.
@@ -1143,12 +1143,12 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|初|chū|처음;초|我下月初回来。|wǒ xià yuè chū huí lái|다음 달 초에 돌아온다.
 5/5|初级|chū jí|초급|我上初级班。|wǒ shàng chū jí bān|나는 초급반을 다닌다.
 5/5|初期|chū qī|초기|病的初期要注意。|bìng de chū qī yào zhù yì|병 초기에는 주의해야 한다.
-5/5|除夕|chú xī|섣달그믐|除夕全家吃饺子。|chú xī quán jiā chī jiǎo zǐ|섣달그믐에는 온 가족이 만두를 먹는다.
+5/5|除夕|chú xī|섣달그믐|除夕全家吃饺子。|chú xī quán jiā chī jiǎo zi|섣달그믐에는 온 가족이 만두를 먹는다.
 5/5|处|chù|곳;부서|伤口处很疼。|shāng kǒu chù hěn téng|상처 부위가 아프다.
 5/5|处理|chǔ lǐ|처리하다|我来处理这件事。|wǒ lái chǔ lǐ zhè jiàn shì|이 일은 내가 처리할게.
 5/5|处于|chǔ yú|~에 처하다|公司处于困难时期。|gōng sī chǔ yú kùn nán shí qī|회사는 어려운 시기에 처해 있다.
 5/5|传|chuán|전하다;퍼지다|请把书传给他。|qǐng bǎ shū chuán gěi tā|책을 그에게 전해 주세요.
-5/5|传播|chuán bō|전파하다;퍼뜨리다|消息传播得很快。|xiāo xī chuán bō dé hěn kuài|소식이 빠르게 퍼진다.
+5/5|传播|chuán bō|전파하다;퍼뜨리다|消息传播得很快。|xiāo xi chuán bō de hěn kuài|소식이 빠르게 퍼진다.
 5/5|传递|chuán dì|전달하다|他们传递信息。|tā men chuán dì xìn xī|그들은 정보를 전달한다.
 5/5|传说|chuán shuō|전설;전해지다|这是一个古老的传说。|zhè shì yī gè gǔ lǎo de chuán shuō|이것은 오래된 전설이다.
 5/5|传统|chuán tǒng|전통|贴春联是中国传统。|tiē chūn lián shì zhōng guó chuán tǒng|춘련 붙이기는 중국의 전통이다.
@@ -1158,7 +1158,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|创业|chuàng yè|창업하다|他想自己创业。|tā xiǎng zì jǐ chuàng yè|그는 직접 창업하고 싶어 한다.
 5/5|创造|chuàng zào|창조하다;만들어 내다|她创造了新纪录。|tā chuàng zào le xīn jì lù|그녀는 신기록을 세웠다.
 5/5|创作|chuàng zuò|창작하다|他在创作小说。|tā zài chuàng zuò xiǎo shuō|그는 소설을 창작하고 있다.
-5/5|词汇|cí huì|어휘|我要增加词汇量。|wǒ yào zēng jiā cí huì liáng|어휘량을 늘리려 한다.
+5/5|词汇|cí huì|어휘|我要增加词汇量。|wǒ yào zēng jiā cí huì liàng|어휘량을 늘리려 한다.
 5/5|辞职|cí zhí|사직하다|他上个月辞职了。|tā shàng gè yuè cí zhí le|그는 지난달 사직했다.
 5/5|此后|cǐ hòu|그 후|此后我们没再见面。|cǐ hòu wǒ men méi zài jiàn miàn|그 후 우리는 다시 만나지 않았다.
 5/5|此前|cǐ qián|이전에;그전에|此前我不认识他。|cǐ qián wǒ bù rèn shi tā|그전에는 그를 몰랐다.
@@ -1177,10 +1177,10 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|存在|cún zài|존재하다|问题仍然存在。|wèn tí réng rán cún zài|문제는 여전히 존재한다.
 5/5|措施|cuò shī|조치;대책|政府采取了措施。|zhèng fǔ cǎi qǔ le cuò shī|정부가 조치를 취했다.
 5/5|达成|dá chéng|달성하다;합의에 이르다|双方达成了协议。|shuāng fāng dá chéng le xié yì|양측이 합의에 이르렀다.
-5/5|打扮|dǎ ban|꾸미다;치장하다|她打扮得很漂亮。|tā dǎ bàn dé hěn piào liang|그녀는 예쁘게 꾸몄다.
+5/5|打扮|dǎ ban|꾸미다;치장하다|她打扮得很漂亮。|tā dǎ ban de hěn piào liang|그녀는 예쁘게 꾸몄다.
 5/5|打断|dǎ duàn|끊다;방해하다|别打断我说话。|bié dǎ duàn wǒ shuō huà|내 말 끊지 마.
 5/5|打破|dǎ pò|깨다;타파하다|他打破了纪录。|tā dǎ pò le jì lù|그는 기록을 깼다.
-5/5|打听|dǎ ting|알아보다;물어보다|我想打听一件事。|wǒ xiǎng dǎ tīng yī jiàn shì|뭐 하나 물어보고 싶어요.
+5/5|打听|dǎ ting|알아보다;물어보다|我想打听一件事。|wǒ xiǎng dǎ ting yī jiàn shì|뭐 하나 물어보고 싶어요.
 5/5|大胆|dà dǎn|대담하다|你大胆说吧。|nǐ dà dǎn shuō ba|대담하게 말해 봐.
 5/5|大多|dà duō|대부분|来的大多是学生。|lái de dà duō shì xué shēng|온 사람은 대부분 학생이다.
 5/5|大会|dà huì|대회;총회|大会明天开始。|dà huì míng tiān kāi shǐ|대회는 내일 시작한다.
@@ -1193,7 +1193,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|大事|dà shì|큰일;중대사|结婚是人生大事。|jié hūn shì rén shēng dà shì|결혼은 인생의 큰일이다.
 5/5|大象|dà xiàng|코끼리|大象的鼻子很长。|dà xiàng de bí zi hěn cháng|코끼리 코는 길다.
 5/5|大型|dà xíng|대형|这是一家大型超市。|zhè shì yī jiā dà xíng chāo shì|이곳은 대형 마트다.
-5/5|大爷|dà ye|할아버지;어르신|大爷，您慢走。|dà yé nín màn zǒu|어르신, 살펴 가세요.
+5/5|大爷|dà ye|할아버지;어르신|大爷，您慢走。|dà ye nín màn zǒu|어르신, 살펴 가세요.
 5/5|大于|dà yú|~보다 크다|五大于三。|wǔ dà yú sān|5는 3보다 크다.
 5/5|大众|dà zhòng|대중|这个品牌很受大众欢迎。|zhè ge pǐn pái hěn shòu dà zhòng huān yíng|이 브랜드는 대중에게 인기가 많다.
 5/5|代|dài|대신하다;세대|请代我问好。|qǐng dài wǒ wèn hǎo|나 대신 안부 전해 주세요.
@@ -1219,7 +1219,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|导致|dǎo zhì|초래하다|大雨导致交通堵塞。|dà yǔ dǎo zhì jiāo tōng dǔ sè|폭우로 교통이 막혔다.
 5/5|到达|dào dá|도착하다|火车八点到达。|huǒ chē bā diǎn dào dá|기차는 8시에 도착한다.
 5/5|到期|dào qī|만기가 되다|护照快到期了。|hù zhào kuài dào qī le|여권이 곧 만료된다.
-5/5|道理|dào lǐ|도리;이치|你说得有道理。|nǐ shuō dé yǒu dào lǐ|네 말에 일리가 있다.
+5/5|道理|dào lǐ|도리;이치|你说得有道理。|nǐ shuō de yǒu dào lǐ|네 말에 일리가 있다.
 5/5|灯光|dēng guāng|불빛;조명|这里的灯光很暗。|zhè lǐ de dēng guāng hěn àn|이곳 조명은 어둡다.
 5/5|登|dēng|오르다;싣다|我们登上了山顶。|wǒ men dēng shàng le shān dǐng|우리는 산 정상에 올랐다.
 5/5|登记|dēng jì|등록하다;기재하다|请在这里登记。|qǐng zài zhè lǐ dēng jì|여기에 등록해 주세요.
@@ -1237,7 +1237,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|地下|dì xià|지하|停车场在地下。|tíng chē chǎng zài dì xià|주차장은 지하에 있다.
 5/5|地震|dì zhèn|지진|昨晚发生了地震。|zuó wǎn fā shēng le dì zhèn|어젯밤 지진이 났다.
 5/5|递|dì|건네다|请把盐递给我。|qǐng bǎ yán dì gěi wǒ|소금 좀 건네주세요.
-5/5|点心|diǎn xin|간식;과자|下午吃点儿点心。|xià wǔ chī diǎn ér diǎn xīn|오후에 간식을 좀 먹는다.
+5/5|点心|diǎn xin|간식;과자|下午吃点儿点心。|xià wǔ chī diǎn ér diǎn xin|오후에 간식을 좀 먹는다.
 5/5|点赞|diǎn zàn|좋아요를 누르다|很多人给他点赞。|hěn duō rén gěi tā diǎn zàn|많은 사람이 그에게 좋아요를 눌렀다.
 5/5|电池|diàn chí|전지;배터리|手表没电池了。|shǒu biǎo méi diàn chí le|시계 배터리가 다 됐다.
 5/5|电动|diàn dòng|전동의;전기의|他骑电动车上班。|tā qí diàn dòng chē shàng bān|그는 전동 스쿠터로 출근한다.
@@ -1264,7 +1264,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|短处|duǎn chù|단점|每个人都有短处。|měi gè rén dōu yǒu duǎn chù|누구나 단점이 있다.
 5/5|短期|duǎn qī|단기|我参加短期培训。|wǒ cān jiā duǎn qī péi xùn|단기 교육에 참가한다.
 5/5|堆|duī|쌓다;무더기|桌上堆满了书。|zhuō shàng duī mǎn le shū|책상에 책이 가득 쌓였다.
-5/5|队伍|duì wu|대열;부대;팀|队伍排得很长。|duì wu pái dé hěn cháng|줄이 길게 늘어섰다.
+5/5|队伍|duì wu|대열;부대;팀|队伍排得很长。|duì wu pái de hěn cháng|줄이 길게 늘어섰다.
 5/5|对比|duì bǐ|대비하다;비교|对比一下两个价格。|duì bǐ yī xià liǎng gè jià gé|두 가격을 비교해 봐.
 5/5|对待|duì dài|대하다;다루다|要认真对待工作。|yào rèn zhēn duì dài gōng zuò|일을 진지하게 대해야 한다.
 5/5|对手|duì shǒu|상대;적수|我们的对手很强。|wǒ men de duì shǒu hěn qiáng|우리 상대는 강하다.
@@ -1278,7 +1278,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|发表|fā biǎo|발표하다|他发表了一篇文章。|tā fā biǎo le yī piān wén zhāng|그는 글 한 편을 발표했다.
 5/5|发布|fā bù|발표하다;게시하다|公司发布了新产品。|gōng sī fā bù le xīn chǎn pǐn|회사가 신제품을 발표했다.
 5/5|发达|fā dá|발달하다|这里交通很发达。|zhè lǐ jiāo tōng hěn fā dá|이곳은 교통이 발달했다.
-5/5|发挥|fā huī|발휘하다|他发挥得很好。|tā fā huī dé hěn hǎo|그는 실력을 잘 발휘했다.
+5/5|发挥|fā huī|발휘하다|他发挥得很好。|tā fā huī de hěn hǎo|그는 실력을 잘 발휘했다.
 5/5|发明|fā míng|발명하다|造纸术是中国发明的。|zào zhǐ shù shì zhōng guó fā míng de|제지술은 중국이 발명했다.
 5/5|发起|fā qǐ|발기하다;시작하다|他们发起了一个活动。|tā men fā qǐ le yī gè huó dòng|그들은 행사를 발의했다.
 5/5|发言|fā yán|발언하다|请大家积极发言。|qǐng dà jiā jī jí fā yán|모두 적극적으로 발언해 주세요.
@@ -1326,7 +1326,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|否认|fǒu rèn|부인하다|他否认了这件事。|tā fǒu rèn le zhè jiàn shì|그는 이 일을 부인했다.
 5/5|扶|fú|부축하다;짚다|我扶老人过马路。|wǒ fú lǎo rén guò mǎ lù|노인을 부축해 길을 건넌다.
 5/5|服装|fú zhuāng|복장;의류|她喜欢服装设计。|tā xǐ huan fú zhuāng shè jì|그녀는 의상 디자인을 좋아한다.
-5/5|福|fú|복|祝你有福。|zhù nǐ yǒu fú|복 많이 받기를.
+5/5|福|fú|복|新年到，福气到。|xīn nián dào fú qì dào|새해가 오고 복이 온다.
 5/5|付出|fù chū|바치다;지불하다|他付出了很多努力。|tā fù chū le hěn duō nǔ lì|그는 많은 노력을 기울였다.
 5/5|负担|fù dān|부담;부담하다|不要给孩子太大负担。|bù yào gěi hái zi tài dà fù dān|아이에게 큰 부담을 주지 마.
 5/5|妇女|fù nǚ|부녀;여성|今天是妇女节。|jīn tiān shì fù nǚ jié|오늘은 여성의 날이다.
@@ -1346,7 +1346,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|刚好|gāng hǎo|마침;꼭 알맞게|这件衣服大小刚好。|zhè jiàn yī fu dà xiǎo gāng hǎo|이 옷은 크기가 딱 맞다.
 5/5|高大|gāo dà|높고 크다|门前有一棵高大的树。|mén qián yǒu yī kē gāo dà de shù|문 앞에 큰 나무가 있다.
 5/5|高档|gāo dàng|고급의|这是一家高档酒店。|zhè shì yī jiā gāo dàng jiǔ diàn|이곳은 고급 호텔이다.
-5/5|高度|gāo dù|높이;고도로|飞机的飞行高度很高。|fēi jī de fēi háng gāo dù hěn gāo|비행기의 비행 고도가 높다.
+5/5|高度|gāo dù|높이;고도로|飞机的飞行高度很高。|fēi jī de fēi xíng gāo dù hěn gāo|비행기의 비행 고도가 높다.
 5/5|高级|gāo jí|고급의|我在上高级汉语班。|wǒ zài shàng gāo jí hàn yǔ bān|고급 중국어반에 다닌다.
 5/5|高科技|gāo kē jì|첨단 기술|这是高科技产品。|zhè shì gāo kē jì chǎn pǐn|이것은 첨단 기술 제품이다.
 5/5|高效|gāo xiào|효율이 높다|他的工作很高效。|tā de gōng zuò hěn gāo xiào|그의 일은 효율이 높다.
@@ -1355,7 +1355,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|歌词|gē cí|가사|这首歌的歌词很美。|zhè shǒu gē de gē cí hěn měi|이 노래는 가사가 아름답다.
 5/5|歌曲|gē qǔ|노래|我喜欢中文歌曲。|wǒ xǐ huan zhōng wén gē qǔ|나는 중국어 노래를 좋아한다.
 5/5|格外|gé wài|유난히;특별히|今天天气格外好。|jīn tiān tiān qì gé wài hǎo|오늘 날씨는 유난히 좋다.
-5/5|隔|gé|사이를 두다;간격을 두다|两家只隔一条马路。|liǎng jiā zhī gé yī tiáo mǎ lù|두 집은 길 하나 사이다.
+5/5|隔|gé|사이를 두다;간격을 두다|两家只隔一条马路。|liǎng jiā zhǐ gé yī tiáo mǎ lù|두 집은 길 하나 사이다.
 5/5|个别|gè bié|개별의;극소수의|只有个别人迟到。|zhǐ yǒu gè bié rén chí dào|몇몇 사람만 지각했다.
 5/5|个人|gè rén|개인|这是我个人的意见。|zhè shì wǒ gè rén de yì jiàn|이것은 내 개인 의견이다.
 5/5|个性|gè xìng|개성|她很有个性。|tā hěn yǒu gè xìng|그녀는 개성이 강하다.
@@ -1419,7 +1419,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|海关|hǎi guān|세관|通过海关|tōng guò hǎi guān|세관을 통과하다
 5/5|海外|hǎi wài|해외|海外留学|hǎi wài liú xué|해외 유학
 5/5|海鲜|hǎi xiān|해산물|我爱吃海鲜|wǒ ài chī hǎi xiān|나는 해산물을 좋아한다
-5/5|含|hán|머금다;함유하다|含着眼泪|hán zhuó yǎn lèi|눈물을 머금고
+5/5|含|hán|머금다;함유하다|含着眼泪|hán zhe yǎn lèi|눈물을 머금고
 5/5|含量|hán liàng|함량|糖含量很高|táng hán liàng hěn gāo|당 함량이 높다
 5/5|含有|hán yǒu|함유하다|水果含有水分|shuǐ guǒ hán yǒu shuǐ fèn|과일은 수분을 함유한다
 5/5|汗水|hàn shuǐ|땀|流下汗水|liú xià hàn shuǐ|땀을 흘리다
@@ -1535,7 +1535,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|键盘|jiàn pán|키보드;건반|键盘坏了|jiàn pán huài le|키보드가 고장 났다
 5/5|将近|jiāng jìn|거의;~에 가깝다|将近一百人|jiāng jìn yī bǎi rén|거의 백 명
 5/5|讲话|jiǎng huà|말하다;연설|校长讲话|xiào zhǎng jiǎng huà|교장이 연설하다
-5/5|讲究|jiǎng jiu|중시하다;신경 쓰다|他很讲究卫生|tā hěn jiǎng jiū wèi shēng|그는 위생에 신경을 쓴다
+5/5|讲究|jiǎng jiu|중시하다;신경 쓰다|他很讲究卫生|tā hěn jiǎng jiu wèi shēng|그는 위생에 신경을 쓴다
 5/5|讲述|jiǎng shù|이야기하다;서술하다|讲述故事|jiǎng shù gù shì|이야기를 들려주다
 5/5|讲座|jiǎng zuò|강좌;특강|听讲座|tīng jiǎng zuò|특강을 듣다
 5/5|奖励|jiǎng lì|장려하다;상을 주다|奖励学生|jiǎng lì xué shēng|학생에게 상을 주다
@@ -1554,7 +1554,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|接近|jiē jìn|접근하다;가까이하다|接近目标|jiē jìn mù biāo|목표에 가까워지다
 5/5|接收|jiē shōu|받다;수신하다|接收邮件|jiē shōu yóu jiàn|메일을 받다
 5/5|节省|jié shěng|절약하다|节省时间|jié shěng shí jiān|시간을 절약하다
-5/5|结|jié|맺다;묶다|树上结了果子|shù shàng jié le guǒ zǐ|나무에 열매가 맺혔다
+5/5|结|jié|맺다;묶다|他们结为夫妻|tā men jié wéi fū qī|그들은 부부의 연을 맺었다
 5/5|结构|jié gòu|구조|文章结构|wén zhāng jié gòu|글의 구조
 5/5|结合|jié hé|결합하다|理论结合实践|lǐ lùn jié hé shí jiàn|이론을 실천과 결합하다
 5/5|结论|jié lùn|결론|得出结论|dé chū jié lùn|결론을 내리다
@@ -1587,7 +1587,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|居民|jū mín|주민|小区居民|xiǎo qū jū mín|단지 주민
 5/5|居然|jū rán|뜻밖에|他居然忘了|tā jū rán wàng le|그가 뜻밖에도 잊었다
 5/5|居住|jū zhù|거주하다|他居住在北京|tā jū zhù zài běi jīng|그는 베이징에 거주한다
-5/5|橘子|jú zi|귤|橘子很甜|jú zǐ hěn tián|귤이 달다
+5/5|橘子|jú zi|귤|橘子很甜|jú zi hěn tián|귤이 달다
 5/5|巨大|jù dà|거대하다|变化巨大|biàn huà jù dà|변화가 거대하다
 5/5|具备|jù bèi|갖추다|具备条件|jù bèi tiáo jiàn|조건을 갖추다
 5/5|具体|jù tǐ|구체적이다|具体计划|jù tǐ jì huà|구체적인 계획
@@ -1638,7 +1638,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|老百姓|lǎo bǎi xìng|백성;일반 국민|老百姓的生活|lǎo bǎi xìng de shēng huó|서민의 생활
 5/5|老板|lǎo bǎn|사장;주인|老板不在|lǎo bǎn bù zài|사장님은 안 계신다
 5/5|老公|lǎo gōng|남편|我老公很忙|wǒ lǎo gōng hěn máng|내 남편은 바쁘다
-5/5|老婆|lǎo po|아내|他老婆是老师|tā lǎo pó shì lǎo shī|그의 아내는 교사다
+5/5|老婆|lǎo po|아내|他老婆是老师|tā lǎo po shì lǎo shī|그의 아내는 교사다
 5/5|姥姥|lǎo lao|외할머니|我去看姥姥|wǒ qù kàn lǎo lao|나는 외할머니를 뵈러 간다
 5/5|姥爷|lǎo ye|외할아버지|姥爷身体很好|lǎo ye shēn tǐ hěn hǎo|외할아버지는 건강하시다
 5/5|乐观|lè guān|낙관적이다|他很乐观|tā hěn lè guān|그는 낙관적이다
@@ -1646,7 +1646,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|泪|lèi|눈물|她流泪了|tā liú lèi le|그녀는 눈물을 흘렸다
 5/5|泪水|lèi shuǐ|눈물|擦干泪水|cā gān lèi shuǐ|눈물을 닦다
 5/5|类|lèi|종류;부류|这类问题|zhè lèi wèn tí|이런 종류의 문제
-5/5|类似|lèi sì|유사하다;비슷하다|类似的情况|lèi shì de qíng kuàng|비슷한 상황
+5/5|类似|lèi sì|유사하다;비슷하다|类似的情况|lèi sì de qíng kuàng|비슷한 상황
 5/5|类型|lèi xíng|유형|电影类型|diàn yǐng lèi xíng|영화 장르
 5/5|厘米|lí mǐ|센티미터|长十厘米|cháng shí lí mǐ|길이 10센티미터
 5/5|离婚|lí hūn|이혼하다|他们离婚了|tā men lí hūn le|그들은 이혼했다
@@ -1669,7 +1669,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|脸色|liǎn sè|안색;표정|你脸色不好|nǐ liǎn sè bù hǎo|너 안색이 안 좋아
 5/5|恋爱|liàn ài|연애|谈恋爱|tán liàn ài|연애하다
 5/5|良好|liáng hǎo|양호하다;좋다|关系良好|guān xì liáng hǎo|관계가 좋다
-5/5|粮食|liáng shi|식량;곡식|节约粮食|jié yuē liáng shí|식량을 아끼다
+5/5|粮食|liáng shi|식량;곡식|节约粮食|jié yuē liáng shi|식량을 아끼다
 5/5|了不起|liǎo bu qǐ|대단하다|你真了不起|nǐ zhēn liǎo bù qǐ|너 정말 대단하다
 5/5|列车|liè chē|열차|列车到站了|liè chē dào zhàn le|열차가 역에 도착했다
 5/5|临时|lín shí|임시의;그때가 되어|临时有事|lín shí yǒu shì|갑자기 일이 생기다
@@ -1697,16 +1697,16 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|路线|lù xiàn|노선;경로|旅游路线|lǚ yóu lù xiàn|여행 코스
 5/5|旅行社|lǚ xíng shè|여행사|我在旅行社工作|wǒ zài lǚ xíng shè gōng zuò|나는 여행사에서 일한다
 5/5|论文|lùn wén|논문|写论文|xiě lùn wén|논문을 쓰다
-5/5|逻辑|luó ji|논리|没有逻辑|méi yǒu luó jí|논리가 없다
+5/5|逻辑|luó ji|논리|没有逻辑|méi yǒu luó ji|논리가 없다
 5/5|骂|mà|욕하다;꾸짖다|妈妈骂了他|mā ma mà le tā|엄마가 그를 꾸짖었다
-5/5|买卖|mǎi mai|장사;매매|做买卖|zuò mǎi mài|장사를 하다
+5/5|买卖|mǎi mai|장사;매매|做买卖|zuò mǎi mai|장사를 하다
 5/5|满足|mǎn zú|만족하다;만족시키다|满足要求|mǎn zú yāo qiú|요구를 충족하다
 5/5|忙碌|máng lù|바쁘다|忙碌的一天|máng lù de yī tiān|바쁜 하루
 5/5|毛笔|máo bǐ|붓|用毛笔写字|yòng máo bǐ xiě zì|붓으로 글씨를 쓰다
 5/5|毛病|máo bìng|고장;결점;병|车出毛病了|chē chū máo bìng le|차가 고장 났다
 5/5|矛盾|máo dùn|모순;갈등|产生矛盾|chǎn shēng máo dùn|갈등이 생기다
 5/5|没法儿|méi fǎr|~할 수 없다;방법이 없다|这事没法儿办|zhè shì méi fǎ ér bàn|이 일은 어떻게 할 수가 없다
-5/5|玫瑰|méi gui|장미|送她玫瑰|sòng tā méi guī|그녀에게 장미를 주다
+5/5|玫瑰|méi gui|장미|送她玫瑰|sòng tā méi gui|그녀에게 장미를 주다
 5/5|媒体|méi tǐ|매체;미디어|新闻媒体|xīn wén méi tǐ|언론 매체
 5/5|美术|měi shù|미술|美术馆|měi shù guǎn|미술관
 5/5|美味|měi wèi|맛있다;맛있는 음식|美味的蛋糕|měi wèi de dàn gāo|맛있는 케이크
@@ -1824,8 +1824,8 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|墙|qiáng|벽;담|墙上有一张画。|qiáng shàng yǒu yī zhāng huà|벽에 그림 한 장이 있다.
 5/5|抢|qiǎng|빼앗다;앞다투다|他抢了我的书。|tā qiǎng le wǒ de shū|그가 내 책을 빼앗았다.
 5/5|抢救|qiǎng jiù|응급 처치하다;구조하다|医生在抢救病人。|yī shēng zài qiǎng jiù bìng rén|의사가 환자를 응급 처치하고 있다.
-5/5|悄悄|qiāo qiāo|몰래;조용히|他悄悄地走了。|tā qiāo qiāo dì zǒu le|그는 조용히 떠났다.
-5/5|切|qiē|자르다;썰다|请帮我切西瓜。|qǐng bāng wǒ qiè xī guā|수박 좀 잘라 주세요.
+5/5|悄悄|qiāo qiāo|몰래;조용히|他悄悄地走了。|tā qiāo qiāo de zǒu le|그는 조용히 떠났다.
+5/5|切|qiē|자르다;썰다|请帮我切西瓜。|qǐng bāng wǒ qiē xī guā|수박 좀 잘라 주세요.
 5/5|亲|qīn|친하다;뽀뽀하다|妈妈亲了亲孩子。|mā ma qīn le qīn hái zi|엄마가 아이에게 뽀뽀했다.
 5/5|亲爱|qīn ài|친애하는;사랑하는|亲爱的妈妈，你好。|qīn ài de mā ma nǐ hǎo|사랑하는 엄마, 안녕하세요.
 5/5|亲朋好友|qīn péng hǎo yǒu|친척과 친구|他请了亲朋好友。|tā qǐng le qīn péng hǎo yǒu|그는 친척과 친구를 초대했다.
@@ -1849,7 +1849,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|权|quán|권리;권한|你没有权这样做。|nǐ méi yǒu quán zhè yàng zuò|너는 이렇게 할 권한이 없다.
 5/5|权利|quán lì|권리|人人有学习的权利。|rén rén yǒu xué xí de quán lì|누구나 배울 권리가 있다.
 5/5|全力|quán lì|전력;온 힘|我们全力支持你。|wǒ men quán lì zhī chí nǐ|우리는 너를 전력으로 지지한다.
-5/5|全面|quán miàn|전면적이다;전반적이다|他考虑得很全面。|tā kǎo lǜ dé hěn quán miàn|그는 두루 고려한다.
+5/5|全面|quán miàn|전면적이다;전반적이다|他考虑得很全面。|tā kǎo lǜ de hěn quán miàn|그는 두루 고려한다.
 5/5|全体|quán tǐ|전체|全体同学请起立。|quán tǐ tóng xué qǐng qǐ lì|학생 전원 일어서 주세요.
 5/5|全新|quán xīn|완전히 새로운|这是一台全新电脑。|zhè shì yī tái quán xīn diàn nǎo|이것은 새 컴퓨터다.
 5/5|劝|quàn|권하다;타이르다|我劝他别抽烟。|wǒ quàn tā bié chōu yān|나는 그에게 담배를 피우지 말라고 타일렀다.
@@ -1899,7 +1899,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|山区|shān qū|산간 지역|他住在山区。|tā zhù zài shān qū|그는 산간 지역에 산다.
 5/5|删|shān|삭제하다;지우다|我把照片删了。|wǒ bǎ zhào piàn shān le|나는 사진을 지웠다.
 5/5|删除|shān chú|삭제하다|请删除这个文件。|qǐng shān chú zhè ge wén jiàn|이 파일을 삭제해 주세요.
-5/5|扇|shān|부채질하다|他用书扇风。|tā yòng shū shàn fēng|그는 책으로 부채질한다.
+5/5|扇|shān|부채질하다|他用书扇风。|tā yòng shū shān fēng|그는 책으로 부채질한다.
 5/5|扇子|shàn zi|부채|奶奶有一把扇子。|nǎi nai yǒu yī bǎ shàn zi|할머니는 부채 하나가 있다.
 5/5|善良|shàn liáng|선량하다;착하다|她很善良。|tā hěn shàn liáng|그녀는 착하다.
 5/5|善于|shàn yú|~을 잘하다|他善于交朋友。|tā shàn yú jiāo péng yǒu|그는 친구를 잘 사귄다.
@@ -1918,7 +1918,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|烧|shāo|태우다;끓이다;열나다|他发烧了。|tā fā shāo le|그는 열이 난다.
 5/5|烧烤|shāo kǎo|바비큐;굽다|周末我们去烧烤。|zhōu mò wǒ men qù shāo kǎo|주말에 바비큐 하러 간다.
 5/5|蛇|shé|뱀|我很怕蛇。|wǒ hěn pà shé|나는 뱀이 무섭다.
-5/5|舍不得|shě bu de|아쉬워하다;아까워하다|我舍不得离开你。|wǒ shè bù dé lí kāi nǐ|너를 떠나기 아쉬워.
+5/5|舍不得|shě bu de|아쉬워하다;아까워하다|我舍不得离开你。|wǒ shě bu de lí kāi nǐ|너를 떠나기 아쉬워.
 5/5|舍得|shě de|아까워하지 않다|他舍得花钱。|tā shě de huā qián|그는 돈을 아끼지 않고 쓴다.
 5/5|设备|shè bèi|설비;장비|这里的设备很新。|zhè lǐ de shè bèi hěn xīn|이곳 장비는 새것이다.
 5/5|设计|shè jì|설계하다;디자인|她设计衣服。|tā shè jì yī fu|그녀는 옷을 디자인한다.
@@ -1942,7 +1942,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|升温|shēng wēn|기온이 오르다|明天要升温。|míng tiān yào shēng wēn|내일은 기온이 오른다.
 5/5|生产|shēng chǎn|생산하다|这家工厂生产汽车。|zhè jiā gōng chǎng shēng chǎn qì chē|이 공장은 자동차를 생산한다.
 5/5|生存|shēng cún|생존하다|鱼离开水不能生存。|yú lí kāi shuǐ bù néng shēng cún|물고기는 물 없이 살 수 없다.
-5/5|生动|shēng dòng|생동감 있다|他讲得很生动。|tā jiǎng dé hěn shēng dòng|그는 생동감 있게 이야기한다.
+5/5|生动|shēng dòng|생동감 있다|他讲得很生动。|tā jiǎng de hěn shēng dòng|그는 생동감 있게 이야기한다.
 5/5|生物|shēng wù|생물|我喜欢生物课。|wǒ xǐ huan shēng wù kè|나는 생물 수업을 좋아한다.
 5/5|生肖|shēng xiào|띠|你的生肖是什么？|nǐ de shēng xiào shì shén me|너는 무슨 띠니?
 5/5|生长|shēng zhǎng|생장하다;자라다|植物生长很快。|zhí wù shēng zhǎng hěn kuài|식물이 빨리 자란다.
@@ -1977,8 +1977,8 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|始终|shǐ zhōng|시종;줄곧|他始终没有放弃。|tā shǐ zhōng méi yǒu fàng qì|그는 끝까지 포기하지 않았다.
 5/5|市民|shì mín|시민|市民喜欢这个公园。|shì mín xǐ huan zhè ge gōng yuán|시민들은 이 공원을 좋아한다.
 5/5|式|shì|양식;식|这是中式家具。|zhè shì zhōng shì jiā jù|이것은 중국식 가구다.
-5/5|似的|shì de|~와 같다|他高兴得像孩子似的。|tā gāo xìng dé xiàng hái zi shì de|그는 아이처럼 기뻐했다.
-5/5|事故|shì gù|사고|路上出了事故。|lù shang chū liǎo shì gù|길에서 사고가 났다.
+5/5|似的|shì de|~와 같다|他高兴得像孩子似的。|tā gāo xìng de xiàng hái zi shì de|그는 아이처럼 기뻐했다.
+5/5|事故|shì gù|사고|路上出了事故。|lù shang chū le shì gù|길에서 사고가 났다.
 5/5|事件|shì jiàn|사건|这个事件很有名。|zhè ge shì jiàn hěn yǒu míng|이 사건은 유명하다.
 5/5|事实|shì shí|사실|这是事实。|zhè shì shì shí|이것은 사실이다.
 5/5|事物|shì wù|사물|他喜欢新事物。|tā xǐ huan xīn shì wù|그는 새로운 것을 좋아한다.
@@ -1992,7 +1992,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|适用|shì yòng|적용되다;적합하다|这个方法不适用。|zhè ge fāng fǎ bù shì yòng|이 방법은 적합하지 않다.
 5/5|收获|shōu huò|수확;성과|这次旅行收获很大。|zhè cì lǚ xíng shōu huò hěn dà|이번 여행은 얻은 것이 많다.
 5/5|收集|shōu jí|수집하다;모으다|他喜欢收集邮票。|tā xǐ huan shōu jí yóu piào|그는 우표 모으기를 좋아한다.
-5/5|收看|shōu kàn|시청하다|欢迎收看节目。|huān yíng shōu kàn jié mù|프로그램을 시청해 주셔서 환영합니다.
+5/5|收看|shōu kàn|시청하다|欢迎收看节目。|huān yíng shōu kàn jié mù|프로그램 시청을 환영합니다
 5/5|手段|shǒu duàn|수단;방법|这是一种手段。|zhè shì yī zhǒng shǒu duàn|이것은 하나의 수단이다.
 5/5|手工|shǒu gōng|수공;손으로 만듦|这是手工做的。|zhè shì shǒu gōng zuò de|이것은 손으로 만든 것이다.
 5/5|手术|shǒu shù|수술|他做了手术。|tā zuò le shǒu shù|그는 수술을 받았다.
@@ -2099,7 +2099,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|图书|tú shū|도서;책|图书馆有很多图书。|tú shū guǎn yǒu hěn duō tú shū|도서관에는 책이 많다.
 5/5|土地|tǔ dì|토지;땅|这块土地很好。|zhè kuài tǔ dì hěn hǎo|이 땅은 좋다.
 5/5|土豆|tǔ dòu|감자|我爱吃土豆。|wǒ ài chī tǔ dòu|나는 감자를 좋아한다.
-5/5|兔子|tù zi|토끼|兔子跑得很快。|tù zi pǎo dé hěn kuài|토끼는 빨리 달린다.
+5/5|兔子|tù zi|토끼|兔子跑得很快。|tù zi pǎo de hěn kuài|토끼는 빨리 달린다.
 5/5|团|tuán|단체;둥근 덩어리|他加入了旅游团。|tā jiā rù le lǚ yóu tuán|그는 여행단에 합류했다.
 5/5|团队|tuán duì|팀;단체|我们是一个团队。|wǒ men shì yī gè tuán duì|우리는 한 팀이다.
 5/5|推动|tuī dòng|추진하다;밀고 나가다|科技推动社会发展。|kē jì tuī dòng shè huì fā zhǎn|과학 기술은 사회 발전을 이끈다.
@@ -2189,10 +2189,10 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|线路|xiàn lù|노선;선로|这条线路很忙。|zhè tiáo xiàn lù hěn máng|이 노선은 붐빈다.
 5/5|乡|xiāng|시골;고향|他回乡了。|tā huí xiāng le|그는 고향으로 돌아갔다.
 5/5|乡村|xiāng cūn|농촌;시골|乡村很安静。|xiāng cūn hěn ān jìng|시골은 조용하다.
-5/5|相处|xiāng chǔ|함께 지내다|我们相处得很好。|wǒ men xiāng chǔ dé hěn hǎo|우리는 잘 지낸다.
+5/5|相处|xiāng chǔ|함께 지내다|我们相处得很好。|wǒ men xiāng chǔ de hěn hǎo|우리는 잘 지낸다.
 5/5|相当|xiāng dāng|상당히;맞먹다|今天相当冷。|jīn tiān xiāng dāng lěng|오늘은 상당히 춥다.
 5/5|相对|xiāng duì|상대적으로;마주하다|这里相对安全。|zhè lǐ xiāng duì ān quán|이곳은 비교적 안전하다.
-5/5|相关|xiāng guān|관련되다|请看相关资料。|qǐng kàn xiàng guān zī liào|관련 자료를 보세요.
+5/5|相关|xiāng guān|관련되다|请看相关资料。|qǐng kàn xiāng guān zī liào|관련 자료를 보세요.
 5/5|相似|xiāng sì|비슷하다|他们的性格很相似。|tā men de xìng gé hěn xiāng sì|그들의 성격은 비슷하다.
 5/5|享受|xiǎng shòu|누리다;즐기다|我们享受假期。|wǒ men xiǎng shòu jià qī|우리는 휴가를 즐긴다.
 5/5|响声|xiǎng shēng|소리;울림|我听到一声响声。|wǒ tīng dào yī shēng xiǎng shēng|나는 소리를 들었다.
@@ -2229,7 +2229,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|行程|xíng chéng|여정;일정|行程安排好了。|xíng chéng ān pái hǎo le|일정을 다 짰다.
 5/5|行动|xíng dòng|행동하다;행동|我们马上行动。|wǒ men mǎ shàng xíng dòng|우리는 바로 행동한다.
 5/5|行人|xíng rén|행인;보행자|路上行人很多。|lù shang xíng rén hěn duō|길에 행인이 많다.
-5/5|行驶|xíng shǐ|(차량이) 달리다;운행하다|汽车正在行驶。|qì chē zhèng zài háng shǐ|차가 달리고 있다.
+5/5|行驶|xíng shǐ|(차량이) 달리다;운행하다|汽车正在行驶。|qì chē zhèng zài xíng shǐ|차가 달리고 있다.
 5/5|行为|xíng wéi|행위;행동|这种行为不好。|zhè zhǒng xíng wéi bù hǎo|이런 행위는 좋지 않다.
 5/5|行走|xíng zǒu|걷다|老人行走很慢。|lǎo rén xíng zǒu hěn màn|노인은 걸음이 느리다.
 5/5|形成|xíng chéng|형성하다;이루다|他形成了好习惯。|tā xíng chéng le hǎo xí guàn|그는 좋은 습관을 들였다.
@@ -2246,7 +2246,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|虚心|xū xīn|겸손하다;허심탄회하다|他虚心学习。|tā xū xīn xué xí|그는 겸손하게 배운다.
 5/5|需|xū|필요하다;요구되다|入场需买票。|rù chǎng xū mǎi piào|입장하려면 표를 사야 한다.
 5/5|需求|xū qiú|수요;요구|市场需求很大。|shì chǎng xū qiú hěn dà|시장 수요가 크다.
-5/5|宣布|xuān bù|선포하다;발표하다|老师宣布了结果。|lǎo shī xuān bù liǎo jié guǒ|선생님이 결과를 발표했다.
+5/5|宣布|xuān bù|선포하다;발표하다|老师宣布了结果。|lǎo shī xuān bù le jié guǒ|선생님이 결과를 발표했다.
 5/5|宣传|xuān chuán|홍보하다;선전|他们在宣传新产品。|tā men zài xuān chuán xīn chǎn pǐn|그들은 신제품을 홍보하고 있다.
 5/5|选手|xuǎn shǒu|선수;참가자|每个选手都很努力。|měi gè xuǎn shǒu dōu hěn nǔ lì|모든 선수가 열심히 한다.
 5/5|学分|xué fēn|학점|这门课有三个学分。|zhè mén kè yǒu sān gè xué fēn|이 과목은 3학점이다.
@@ -2286,12 +2286,12 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|业余|yè yú|여가의;아마추어|他业余时间学画画。|tā yè yú shí jiān xué huà huà|그는 여가 시간에 그림을 배운다.
 5/5|夜间|yè jiān|야간|夜间请小声说话。|yè jiān qǐng xiǎo shēng shuō huà|야간에는 작은 소리로 말하세요.
 5/5|夜市|yè shì|야시장|我们去逛夜市。|wǒ men qù guàng yè shì|우리는 야시장을 구경하러 간다.
-5/5|一次性|yí cì xìng|일회용;한 번에|别用一次性杯子。|bié yòng yī cì xìng bēi zi|일회용 컵을 쓰지 마.
-5/5|一代|yí dài|한 세대|年轻一代喜欢上网。|nián qīng yī dài xǐ huan shàng wǎng|젊은 세대는 인터넷을 좋아한다.
-5/5|一旦|yí dàn|일단 ~하면|一旦决定，就别后悔。|yī dàn jué dìng jiù bié hòu huǐ|일단 결정하면 후회하지 마.
-5/5|一路|yí lù|가는 내내;도중|一路上我们很开心。|yī lù shang wǒ men hěn kāi xīn|가는 내내 우리는 즐거웠다.
-5/5|一路顺风|yí lù shùn fēng|가는 길이 순조롭길 빌다|祝你一路顺风。|zhù nǐ yī lù shùn fēng|잘 다녀오길 바라.
-5/5|一致|yí zhì|일치하다;한결같이|大家意见一致。|dà jiā yì jiàn yī zhì|모두의 의견이 일치한다.
+5/5|一次性|yī cì xìng|일회용;한 번에|别用一次性杯子。|bié yòng yī cì xìng bēi zi|일회용 컵을 쓰지 마.
+5/5|一代|yī dài|한 세대|年轻一代喜欢上网。|nián qīng yī dài xǐ huan shàng wǎng|젊은 세대는 인터넷을 좋아한다.
+5/5|一旦|yī dàn|일단 ~하면|一旦决定，就别后悔。|yī dàn jué dìng jiù bié hòu huǐ|일단 결정하면 후회하지 마.
+5/5|一路|yī lù|가는 내내;도중|一路上我们很开心。|yī lù shang wǒ men hěn kāi xīn|가는 내내 우리는 즐거웠다.
+5/5|一路顺风|yī lù shùn fēng|가는 길이 순조롭길 빌다|祝你一路顺风。|zhù nǐ yī lù shùn fēng|잘 다녀오길 바라.
+5/5|一致|yī zhì|일치하다;한결같이|大家意见一致。|dà jiā yì jiàn yī zhì|모두의 의견이 일치한다.
 5/5|医疗|yī liáo|의료|这里的医疗条件很好。|zhè lǐ de yī liáo tiáo jiàn hěn hǎo|이곳의 의료 여건은 좋다.
 5/5|医学|yī xué|의학|她学医学。|tā xué yī xué|그녀는 의학을 공부한다.
 5/5|依据|yī jù|근거;~에 의거하여|你的依据是什么？|nǐ de yī jù shì shén me|너의 근거는 무엇이니?
@@ -2315,7 +2315,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|音量|yīn liàng|음량|请把音量调小。|qǐng bǎ yīn liàng tiáo xiǎo|음량을 줄여 주세요.
 5/5|引进|yǐn jìn|도입하다;들여오다|工厂引进了新设备。|gōng chǎng yǐn jìn le xīn shè bèi|공장은 새 설비를 도입했다.
 5/5|饮食|yǐn shí|음식;식습관|要注意饮食健康。|yào zhù yì yǐn shí jiàn kāng|식생활 건강에 주의해야 한다.
-5/5|印刷|yìn shuā|인쇄하다|这本书印刷得很好。|zhè běn shū yìn shuā dé hěn hǎo|이 책은 인쇄가 잘 되었다.
+5/5|印刷|yìn shuā|인쇄하다|这本书印刷得很好。|zhè běn shū yìn shuā de hěn hǎo|이 책은 인쇄가 잘 되었다.
 5/5|应当|yīng dāng|마땅히 ~해야 한다|我们应当遵守法律。|wǒ men yīng dāng zūn shǒu fǎ lǜ|우리는 법을 지켜야 한다.
 5/5|迎|yíng|맞이하다;마주하다|他出门迎客人。|tā chū mén yíng kè rén|그는 나가서 손님을 맞았다.
 5/5|迎接|yíng jiē|영접하다;맞이하다|我们迎接新年。|wǒ men yíng jiē xīn nián|우리는 새해를 맞이한다.
@@ -2471,7 +2471,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 5/5|种类|zhǒng lèi|종류|这里水果种类很多。|zhè lǐ shuǐ guǒ zhǒng lèi hěn duō|이곳은 과일 종류가 많다.
 5/5|种子|zhǒng zi|씨앗;종자|春天种下种子。|chūn tiān zhǒng xià zhǒng zi|봄에 씨앗을 심는다.
 5/5|众多|zhòng duō|매우 많다|中国人口众多。|zhōng guó rén kǒu zhòng duō|중국은 인구가 많다.
-5/5|种植|zhòng zhí|심다;재배하다|农民种植玉米。|nóng mín zhǒng zhí yù mǐ|농민이 옥수수를 재배한다.
+5/5|种植|zhòng zhí|심다;재배하다|农民种植玉米。|nóng mín zhòng zhí yù mǐ|농민이 옥수수를 재배한다.
 5/5|重大|zhòng dà|중대하다|这是一个重大决定。|zhè shì yī gè zhòng dà jué dìng|이것은 중대한 결정이다.
 5/5|重量|zhòng liàng|중량;무게|请量一下行李的重量。|qǐng liáng yī xià xíng li de zhòng liàng|짐 무게를 재 주세요.
 5/5|周年|zhōu nián|주년|今天是公司十周年。|jīn tiān shì gōng sī shí zhōu nián|오늘은 회사 10주년이다.
@@ -2551,7 +2551,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|百分点|bǎi fēn diǎn|퍼센트포인트|增长了两个百分点|zēng zhǎng le liǎng gè bǎi fēn diǎn|2퍼센트포인트 늘었다
 6/6|百货|bǎi huò|백화;여러 상품|我去百货商店|wǒ qù bǎi huò shāng diàn|나는 백화점에 간다
 6/6|摆|bǎi|놓다;흔들다|把花摆在桌上|bǎ huā bǎi zài zhuō shàng|꽃을 탁자에 놓아라
-6/6|摆放|bǎi fàng|진열하다;놓다|书摆放得很整齐|shū bǎi fàng dé hěn zhěng qí|책이 가지런히 놓여 있다
+6/6|摆放|bǎi fàng|진열하다;놓다|书摆放得很整齐|shū bǎi fàng de hěn zhěng qí|책이 가지런히 놓여 있다
 6/6|摆脱|bǎi tuō|벗어나다|他摆脱了困境|tā bǎi tuō le kùn jìng|그는 곤경에서 벗어났다
 6/6|败|bài|지다;패하다|我们队败了|wǒ men duì bài le|우리 팀이 졌다
 6/6|拜访|bài fǎng|방문하다;찾아뵙다|我去拜访老师|wǒ qù bài fǎng lǎo shī|나는 선생님을 찾아뵈러 간다
@@ -2600,7 +2600,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|便捷|biàn jié|간편하고 빠르다|网上支付很便捷|wǎng shàng zhī fù hěn biàn jié|온라인 결제는 편리하다
 6/6|遍地|biàn dì|도처;곳곳에|山上遍地是花|shān shàng biàn dì shì huā|산 곳곳이 꽃이다
 6/6|兵|bīng|병사;군인|他当过兵|tā dāng guò bīng|그는 군 복무를 한 적이 있다
-6/6|病毒|bìng dú|바이러스|电脑中病毒了|diàn nǎo zhōng bìng dú le|컴퓨터가 바이러스에 걸렸다
+6/6|病毒|bìng dú|바이러스|电脑中病毒了|diàn nǎo zhòng bìng dú le|컴퓨터가 바이러스에 걸렸다
 6/6|播|bō|방송하다;씨 뿌리다|电视正在播新闻|diàn shì zhèng zài bō xīn wén|텔레비전에서 뉴스를 방송 중이다
 6/6|播种|bō zhòng|파종하다|农民春天播种|nóng mín chūn tiān bō zhǒng|농부는 봄에 파종한다
 6/6|脖子|bó zi|목|我脖子很疼|wǒ bó zi hěn téng|나는 목이 아프다
@@ -2615,16 +2615,16 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|不曾|bù céng|일찍이 ~한 적 없다|我不曾见过他|wǒ bù céng jiàn guò tā|나는 그를 본 적이 없다
 6/6|不成|bù chéng|안 된다;실패하다|这样做可不成|zhè yàng zuò kě bù chéng|이렇게 하면 안 된다
 6/6|不得|bù dé|~해서는 안 된다|室内不得吸烟|shì nèi bù dé xī yān|실내에서 흡연하면 안 된다
-6/6|不顾|bú gù|돌보지 않다;아랑곳하지 않다|他不顾危险救人|tā bù gù wēi xiǎn jiù rén|그는 위험을 무릅쓰고 사람을 구했다
+6/6|不顾|bù gù|돌보지 않다;아랑곳하지 않다|他不顾危险救人|tā bù gù wēi xiǎn jiù rén|그는 위험을 무릅쓰고 사람을 구했다
 6/6|不禁|bù jīn|자기도 모르게;참지 못하고|我不禁笑了|wǒ bù jīn xiào le|나는 나도 모르게 웃었다
-6/6|不料|bú liào|뜻밖에|不料下起了大雨|bù liào xià qǐ le dà yǔ|뜻밖에 큰비가 내렸다
-6/6|不耐烦|bú nài fán|귀찮아하다;참지 못하다|他听得不耐烦了|tā tīng dé bù nài fán le|그는 듣기가 짜증났다
+6/6|不料|bù liào|뜻밖에|不料下起了大雨|bù liào xià qǐ le dà yǔ|뜻밖에 큰비가 내렸다
+6/6|不耐烦|bù nài fán|귀찮아하다;참지 못하다|他听得不耐烦了|tā tīng de bù nài fán le|그는 듣기가 짜증났다
 6/6|不时|bù shí|때때로;자주|他不时看手表|tā bù shí kàn shǒu biǎo|그는 자꾸 시계를 본다
 6/6|不适|bú shì|불편하다;몸이 안 좋다|我感到身体不适|wǒ gǎn dào shēn tǐ bù shì|몸이 불편하다
 6/6|不许|bù xǔ|허락하지 않다;~하면 안 된다|这里不许停车|zhè lǐ bù xǔ tíng chē|여기에 주차하면 안 된다
 6/6|不宜|bù yí|~하기에 적합하지 않다|病人不宜喝酒|bìng rén bù yí hē jiǔ|환자는 술을 마시면 좋지 않다
 6/6|不止|bù zhǐ|~에 그치지 않다;멈추지 않다|他不止来过一次|tā bù zhǐ lái guò yī cì|그는 한 번만 온 게 아니다
-6/6|不至于|bú zhì yú|~할 정도는 아니다|他不至于生气吧|tā bù zhì yú shēng qì ba|그가 화낼 정도는 아니겠지
+6/6|不至于|bù zhì yú|~할 정도는 아니다|他不至于生气吧|tā bù zhì yú shēng qì ba|그가 화낼 정도는 아니겠지
 6/6|布|bù|천;베|这块布很软|zhè kuài bù hěn ruǎn|이 천은 부드럽다
 6/6|布置|bù zhì|꾸미다;배치하다|我们布置教室|wǒ men bù zhì jiào shì|우리는 교실을 꾸민다
 6/6|步骤|bù zhòu|순서;절차|请按步骤操作|qǐng àn bù zhòu cāo zuò|순서대로 조작하세요
@@ -2637,7 +2637,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|财产|cái chǎn|재산|保护个人财产|bǎo hù gè rén cái chǎn|개인 재산을 보호하다
 6/6|财富|cái fù|부;재산|健康是最大的财富|jiàn kāng shì zuì dà de cái fù|건강은 가장 큰 재산이다
 6/6|财务|cái wù|재무|他负责财务工作|tā fù zé cái wù gōng zuò|그는 재무 업무를 맡는다
-6/6|财物|cái wù|재물;금품|请看好个人财物|qǐng kàn hǎo gè rén cái wù|개인 소지품을 잘 챙기세요
+6/6|财物|cái wù|재물;금품|请看好个人财物|qǐng kān hǎo gè rén cái wù|개인 소지품을 잘 챙기세요
 6/6|采购|cǎi gòu|구매하다;조달하다|公司采购新设备|gōng sī cǎi gòu xīn shè bèi|회사가 새 설비를 구매한다
 6/6|采集|cǎi jí|채집하다;수집하다|学生采集植物|xué shēng cǎi jí zhí wù|학생이 식물을 채집한다
 6/6|采纳|cǎi nà|받아들이다;채택하다|经理采纳了意见|jīng lǐ cǎi nà le yì jiàn|매니저가 의견을 받아들였다
@@ -2757,7 +2757,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|次数|cì shù|횟수|迟到次数太多|chí dào cì shù tài duō|지각 횟수가 너무 많다
 6/6|刺|cì|가시;찌르다|鱼刺卡住了|yú cì kǎ zhù le|생선 가시가 걸렸다
 6/6|匆匆|cōng cōng|총총히;바쁘게|他匆匆走了|tā cōng cōng zǒu le|그는 급히 떠났다
-6/6|匆忙|cōng máng|매우 바쁘다;분주하다|我走得很匆忙|wǒ zǒu dé hěn cōng máng|나는 급하게 떠났다
+6/6|匆忙|cōng máng|매우 바쁘다;분주하다|我走得很匆忙|wǒ zǒu de hěn cōng máng|나는 급하게 떠났다
 6/6|从未|cóng wèi|지금까지 ~한 적 없다|我从未去过北京|wǒ cóng wèi qù guò běi jīng|나는 베이징에 가 본 적이 없다
 6/6|从业|cóng yè|업계에 종사하다|他从业十年了|tā cóng yè shí nián le|그는 이 업에 10년째 종사한다
 6/6|脆|cuì|바삭하다;아삭하다|苹果又脆又甜|píng guǒ yòu cuì yòu tián|사과가 아삭하고 달다
@@ -2781,11 +2781,11 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|大吃一惊|dà chī yì jīng|깜짝 놀라다|听了消息他大吃一惊|tīng le xiāo xī tā dà chī yī jīng|소식을 듣고 그는 깜짝 놀랐다
 6/6|大地|dà dì|대지|春天回到大地|chūn tiān huí dào dà dì|봄이 대지에 돌아왔다
 6/6|大都|dà dōu|대부분|学生大都回家了|xué shēng dà dōu huí jiā le|학생들은 대부분 집에 갔다
-6/6|大方|dà fang|대범하다;시원스럽다|他对朋友很大方|tā duì péng yǒu hěn dà fāng|그는 친구에게 인색하지 않다
+6/6|大方|dà fang|대범하다;시원스럽다|他对朋友很大方|tā duì péng yǒu hěn dà fang|그는 친구에게 인색하지 않다
 6/6|大幅|dà fú|대폭|价格大幅下降|jià gé dà fú xià jiàng|가격이 대폭 내렸다
 6/6|大师|dà shī|거장;대가|他是书法大师|tā shì shū fǎ dà shī|그는 서예의 대가다
 6/6|大致|dà zhì|대체로;대략|情况大致如此|qíng kuàng dà zhì rú cǐ|상황은 대체로 이렇다
-6/6|呆|dāi|멍하다;머무르다|他呆呆地看着窗外|tā dāi dāi dì kàn zhe chuāng wài|그는 멍하니 창밖을 본다
+6/6|呆|dāi|멍하다;머무르다|他呆呆地看着窗外|tā dāi dāi de kàn zhe chuāng wài|그는 멍하니 창밖을 본다
 6/6|代价|dài jià|대가|成功要付出代价|chéng gōng yào fù chū dài jià|성공하려면 대가를 치러야 한다
 6/6|代理|dài lǐ|대리하다;대행|他代理经理的工作|tā dài lǐ jīng lǐ de gōng zuò|그는 매니저 업무를 대행한다
 6/6|带领|dài lǐng|인솔하다;이끌다|老师带领学生参观|lǎo shī dài lǐng xué shēng cān guān|선생님이 학생들을 인솔해 견학한다
@@ -2803,12 +2803,12 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|当面|dāng miàn|마주 보고;직접|我们当面谈吧|wǒ men dāng miàn tán ba|직접 만나 이야기하자
 6/6|当下|dāng xià|지금;현재|要珍惜当下|yào zhēn xī dāng xià|지금을 소중히 해야 한다
 6/6|当选|dāng xuǎn|당선되다|他当选为班长|tā dāng xuǎn wèi bān zhǎng|그는 반장으로 당선되었다
-6/6|当天|dàng tiān|그날;당일|我当天就回来了|wǒ dāng tiān jiù huí lái le|나는 당일에 돌아왔다
+6/6|当天|dàng tiān|그날;당일|我当天就回来了|wǒ dàng tiān jiù huí lái le|나는 당일에 돌아왔다
 6/6|档案|dàng àn|기록 문서;파일|公司保存员工档案|gōng sī bǎo cún yuán gōng dàng àn|회사는 직원 기록을 보관한다
 6/6|导师|dǎo shī|지도 교수;스승|他是我的导师|tā shì wǒ de dǎo shī|그분은 내 지도 교수다
 6/6|岛|dǎo|섬|我们去岛上玩|wǒ men qù dǎo shàng wán|우리는 섬에 놀러 간다
 6/6|倒闭|dǎo bì|도산하다;폐업하다|那家公司倒闭了|nà jiā gōng sī dǎo bì le|그 회사는 도산했다
-6/6|倒车|dào chē|차를 후진하다|倒车时要小心|dǎo chē shí yào xiǎo xīn|후진할 때는 조심해야 한다
+6/6|倒车|dào chē|차를 후진하다|倒车时要小心|dào chē shí yào xiǎo xīn|후진할 때는 조심해야 한다
 6/6|倒是|dào shì|오히려;~이긴 한데|这件衣服倒是便宜|zhè jiàn yī fu dǎo shì pián yi|이 옷은 싸긴 싸다
 6/6|道德|dào dé|도덕|这样做不道德|zhè yàng zuò bù dào dé|이렇게 하는 것은 비도덕적이다
 6/6|得了|dé le|됐다;그만하자|得了，别说了|dé le bié shuō le|됐어 그만 말해
@@ -2877,7 +2877,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|发病|fā bìng|발병하다|这种病发病很快|zhè zhǒng bìng fā bìng hěn kuài|이 병은 빠르게 발병한다
 6/6|发愁|fā chóu|걱정하다;근심하다|别为钱发愁|bié wèi qián fā chóu|돈 때문에 걱정하지 마
 6/6|发电|fā diàn|발전하다|风可以用来发电|fēng kě yǐ yòng lái fā diàn|바람은 발전에 쓸 수 있다
-6/6|发动|fā dòng|시동을 걸다;발동하다|汽车发动不了了|qì chē fā dòng bù liǎo liǎo|차 시동이 걸리지 않는다
+6/6|发动|fā dòng|시동을 걸다;발동하다|汽车发动不了了|qì chē fā dòng bù liǎo le|차 시동이 걸리지 않는다
 6/6|发放|fā fàng|지급하다;나눠 주다|公司发放奖金|gōng sī fā fàng jiǎng jīn|회사가 상여금을 지급한다
 6/6|发光|fā guāng|빛을 내다|星星在发光|xīng xīng zài fā guāng|별이 빛난다
 6/6|发票|fā piào|영수증;세금 계산서|请给我开发票|qǐng gěi wǒ kāi fā piào|영수증을 발급해 주세요
@@ -2890,7 +2890,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|番|fān|번;차례|他认真想了一番|tā rèn zhēn xiǎng le yī fān|그는 한참 진지하게 생각했다
 6/6|凡是|fán shì|무릇;모든|凡是学生都可以参加|fán shì xué shēng dōu kě yǐ cān jiā|학생이면 누구나 참가할 수 있다
 6/6|繁忙|fán máng|바쁘다|他工作很繁忙|tā gōng zuò hěn fán máng|그는 일이 바쁘다
-6/6|繁殖|fán zhí|번식하다|细菌繁殖得很快|xì jūn fán zhí dé hěn kuài|세균은 빨리 번식한다
+6/6|繁殖|fán zhí|번식하다|细菌繁殖得很快|xì jūn fán zhí de hěn kuài|세균은 빨리 번식한다
 6/6|反馈|fǎn kuì|피드백;피드백하다|请给我们反馈意见|qǐng gěi wǒ men fǎn kuì yì jiàn|의견을 피드백해 주세요
 6/6|反思|fǎn sī|반성하다;돌이켜 보다|我们应该反思|wǒ men yīng gāi fǎn sī|우리는 돌이켜 봐야 한다
 6/6|犯|fàn|저지르다;범하다|他犯了一个错误|tā fàn le yī gè cuò wù|그는 잘못을 저질렀다
@@ -2963,7 +2963,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|高新技术|gāo xīn jì shù|첨단 기술|公司发展高新技术|gōng sī fā zhǎn gāo xīn jì shù|회사는 첨단 기술을 발전시킨다
 6/6|高原|gāo yuán|고원|西藏在高原上|xī zàng zài gāo yuán shàng|티베트는 고원에 있다
 6/6|稿件|gǎo jiàn|원고|编辑收到了稿件|biān jí shōu dào le gǎo jiàn|편집자가 원고를 받았다
-6/6|稿子|gǎo zi|원고;초고|我的稿子写完了|wǒ de gǎo zǐ xiě wán le|내 원고를 다 썼다
+6/6|稿子|gǎo zi|원고;초고|我的稿子写完了|wǒ de gǎo zi xiě wán le|내 원고를 다 썼다
 6/6|割|gē|베다;자르다|农民在割草|nóng mín zài gē cǎo|농부가 풀을 베고 있다
 6/6|歌唱|gē chàng|노래하다|他们歌唱祖国|tā men gē chàng zǔ guó|그들은 조국을 노래한다
 6/6|革命|gé mìng|혁명|工业革命改变了世界|gōng yè gé mìng gǎi biàn le shì jiè|산업 혁명이 세상을 바꾸었다
@@ -2973,12 +2973,12 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|跟随|gēn suí|뒤따르다|小狗跟随着主人|xiǎo gǒu gēn suí zhe zhǔ rén|강아지가 주인을 따라간다
 6/6|跟踪|gēn zōng|미행하다;추적하다|有人在跟踪他|yǒu rén zài gēn zōng tā|누군가 그를 미행하고 있다
 6/6|工地|gōng dì|공사 현장|工人在工地干活|gōng rén zài gōng dì gàn huó|노동자가 공사장에서 일한다
-6/6|工夫|gōng fu|시간;공|学汉语要下工夫|xué hàn yǔ yào xià gōng fū|중국어를 배우려면 공을 들여야 한다
+6/6|工夫|gōng fu|시간;공|学汉语要下工夫|xué hàn yǔ yào xià gōng fu|중국어를 배우려면 공을 들여야 한다
 6/6|工序|gōng xù|공정;작업 순서|这道工序很重要。|zhè dào gōng xù hěn zhòng yào|이 공정은 중요하다.
 6/6|公|gōng|공적인;공평한|这样做对大家不公。|zhè yàng zuò duì dà jiā bù gōng|이렇게 하면 모두에게 불공평하다.
 6/6|公安|gōng ān|공안;경찰|公安正在调查这件事。|gōng ān zhèng zài diào chá zhè jiàn shì|공안이 이 일을 조사 중이다.
 6/6|公告|gōng gào|공고|学校发布了公告。|xué xiào fā bù le gōng gào|학교가 공고를 냈다.
-6/6|公开|gōng kāi|공개하다;공개적인|公司公开了结果。|gōng sī gōng kāi liǎo jié guǒ|회사가 결과를 공개했다.
+6/6|公开|gōng kāi|공개하다;공개적인|公司公开了结果。|gōng sī gōng kāi le jié guǒ|회사가 결과를 공개했다.
 6/6|公民|gōng mín|공민;시민|每个公民都要守法。|měi gè gōng mín dōu yào shǒu fǎ|모든 시민은 법을 지켜야 한다.
 6/6|公认|gōng rèn|공인하다;모두가 인정하다|他是公认的好老师。|tā shì gōng rèn de hǎo lǎo shī|그는 모두가 인정하는 좋은 선생님이다.
 6/6|公益|gōng yì|공익|他常参加公益活动。|tā cháng cān jiā gōng yì huó dòng|그는 자주 공익 활동에 참여한다.
@@ -3024,7 +3024,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|归还|guī huán|돌려주다;반납하다|请按时归还图书。|qǐng àn shí guī huán tú shū|제때 도서를 반납해 주세요.
 6/6|规范|guī fàn|규범;규범에 맞다|他的发音很规范。|tā de fā yīn hěn guī fàn|그의 발음은 표준에 맞는다.
 6/6|规划|guī huà|계획;기획하다|我们要规划未来。|wǒ men yào guī huà wèi lái|우리는 미래를 계획해야 한다.
-6/6|规矩|guī ju|규칙;예의;단정하다|每个地方都有规矩。|měi gè dì fāng dōu yǒu guī jǔ|어느 곳이나 규칙이 있다.
+6/6|规矩|guī ju|규칙;예의;단정하다|每个地方都有规矩。|měi gè dì fāng dōu yǒu guī ju|어느 곳이나 규칙이 있다.
 6/6|轨道|guǐ dào|궤도;선로|卫星进入了轨道。|wèi xīng jìn rù le guǐ dào|위성이 궤도에 진입했다.
 6/6|贵重|guì zhòng|귀중하다|请保管好贵重物品。|qǐng bǎo guǎn hǎo guì zhòng wù pǐn|귀중품을 잘 보관하세요.
 6/6|跪|guì|무릎 꿇다|他跪在地上。|tā guì zài dì shàng|그는 땅에 무릎을 꿇었다.
@@ -3087,7 +3087,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|花生|huā shēng|땅콩|我对花生过敏。|wǒ duì huā shēng guò mǐn|나는 땅콩 알레르기가 있다.
 6/6|滑冰|huá bīng|스케이트를 타다|冬天我们去滑冰。|dōng tiān wǒ men qù huá bīng|겨울에 우리는 스케이트를 타러 간다.
 6/6|滑行|huá xíng|미끄러져 가다;활주하다|飞机在跑道上滑行。|fēi jī zài pǎo dào shàng huá xíng|비행기가 활주로에서 이동한다.
-6/6|滑雪|huá xuě|스키를 타다|他滑雪滑得很好。|tā huá xuě huá dé hěn hǎo|그는 스키를 잘 탄다.
+6/6|滑雪|huá xuě|스키를 타다|他滑雪滑得很好。|tā huá xuě huá de hěn hǎo|그는 스키를 잘 탄다.
 6/6|化石|huà shí|화석|这是恐龙化石。|zhè shì kǒng lóng huà shí|이것은 공룡 화석이다.
 6/6|化妆|huà zhuāng|화장하다|她每天化妆上班。|tā měi tiān huà zhuāng shàng bān|그녀는 매일 화장하고 출근한다.
 6/6|划分|huà fēn|나누다;구분하다|我们把任务划分好了。|wǒ men bǎ rèn wu huà fēn hǎo le|우리는 임무를 나누었다.
@@ -3139,7 +3139,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|极为|jí wéi|매우;극히|这件事极为重要。|zhè jiàn shì jí wéi zhòng yào|이 일은 극히 중요하다.
 6/6|即便|jí biàn|설령 ~하더라도|即便下雨，我也去。|jí biàn xià yǔ wǒ yě qù|비가 와도 나는 간다.
 6/6|急救|jí jiù|응급 처치;응급 구조|他学过急救知识。|tā xué guò jí jiù zhī shi|그는 응급 처치를 배웠다.
-6/6|急切|jí qiè|절박하다;간절하다|她急切地想知道结果。|tā jí qiè dì xiǎng zhī dào jié guǒ|그녀는 결과를 간절히 알고 싶어 한다.
+6/6|急切|jí qiè|절박하다;간절하다|她急切地想知道结果。|tā jí qiè de xiǎng zhī dào jié guǒ|그녀는 결과를 간절히 알고 싶어 한다.
 6/6|集团|jí tuán|그룹;집단|他在一家大集团工作。|tā zài yī jiā dà jí tuán gōng zuò|그는 대기업 그룹에서 일한다.
 6/6|给予|jǐ yǔ|주다;베풀다|感谢你给予的帮助。|gǎn xiè nǐ jǐ yǔ de bāng zhù|베풀어 준 도움에 감사합니다.
 6/6|纪律|jì lǜ|규율;기율|学生要遵守纪律。|xué shēng yào zūn shǒu jì lǜ|학생은 규율을 지켜야 한다.
@@ -3152,7 +3152,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|加剧|jiā jù|심해지다;격화시키다|污染加剧了问题。|wū rǎn jiā jù le wèn tí|오염이 문제를 악화시켰다.
 6/6|加以|jiā yǐ|~을 가하다;게다가|这个问题需要加以研究。|zhè ge wèn tí xū yào jiā yǐ yán jiū|이 문제는 연구가 필요하다.
 6/6|加重|jiā zhòng|무거워지다;가중하다|他的病情加重了。|tā de bìng qíng jiā zhòng le|그의 병세가 심해졌다.
-6/6|夹|jiā|끼우다;집다|他用筷子夹菜。|tā yòng kuài zi jiá cài|그는 젓가락으로 음식을 집는다.
+6/6|夹|jiā|끼우다;집다|他用筷子夹菜。|tā yòng kuài zi jiā cài|그는 젓가락으로 음식을 집는다.
 6/6|家常|jiā cháng|일상적인 일;가정식|我喜欢吃家常菜。|wǒ xǐ huan chī jiā cháng cài|나는 가정식을 좋아한다.
 6/6|家家户户|jiā jiā hù hù|집집마다|过年时家家户户贴春联。|guò nián shí jiā jiā hù hù tiē chūn lián|설에는 집집마다 춘련을 붙인다.
 6/6|家居|jiā jū|가정생활;주거|这家店卖家居用品。|zhè jiā diàn mài jiā jū yòng pǐn|이 가게는 생활용품을 판다.
@@ -3213,7 +3213,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|解读|jiě dú|해석하다;분석하다|专家解读了新政策。|zhuān jiā jiě dú le xīn zhèng cè|전문가가 새 정책을 해석했다.
 6/6|解放|jiě fàng|해방하다|机器解放了双手。|jī qì jiě fàng le shuāng shǒu|기계가 두 손을 해방시켰다.
 6/6|解说|jiě shuō|해설하다|他在解说足球比赛。|tā zài jiě shuō zú qiú bǐ sài|그는 축구 경기를 해설하고 있다.
-6/6|戒指|jiè zhi|반지|她手上戴着戒指。|tā shǒu shàng dài zhe jiè zhǐ|그녀는 손에 반지를 끼고 있다.
+6/6|戒指|jiè zhi|반지|她手上戴着戒指。|tā shǒu shàng dài zhe jiè zhi|그녀는 손에 반지를 끼고 있다.
 6/6|借鉴|jiè jiàn|본보기로 삼다;참고하다|我们可以借鉴他的经验。|wǒ men kě yǐ jiè jiàn tā de jīng yàn|우리는 그의 경험을 참고할 수 있다.
 6/6|借助|jiè zhù|~의 도움을 빌리다|借助地图，我们找到了路。|jiè zhù dì tú wǒ men zhǎo dào le lù|지도의 도움으로 길을 찾았다.
 6/6|金额|jīn é|금액|请确认付款金额。|qǐng què rèn fù kuǎn jīn é|결제 금액을 확인하세요.
@@ -3221,7 +3221,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|金钱|jīn qián|금전;돈|金钱不是万能的。|jīn qián bù shì wàn néng de|돈이 만능은 아니다.
 6/6|金融|jīn róng|금융|他学的是金融专业。|tā xué de shì jīn róng zhuān yè|그의 전공은 금융이다.
 6/6|金属|jīn shǔ|금속|铁是一种金属。|tiě shì yī zhǒng jīn shǔ|철은 금속의 하나다.
-6/6|金子|jīn zi|금|是金子总会发光。|shì jīn zǐ zǒng huì fā guāng|금은 언젠가 빛나기 마련이다.
+6/6|金子|jīn zi|금|是金子总会发光。|shì jīn zi zǒng huì fā guāng|금은 언젠가 빛나기 마련이다.
 6/6|尽|jìn|다하다;모두|我会尽力帮你。|wǒ huì jìn lì bāng nǐ|힘껏 도와줄게.
 6/6|进度|jìn dù|진도|工作进度很快。|gōng zuò jìn dù hěn kuài|업무 진도가 빠르다.
 6/6|进而|jìn ér|나아가;더 나아가|先学汉字，进而学句子。|xiān xué hàn zì jìn ér xué jù zi|먼저 한자를 배우고 나아가 문장을 배운다.
@@ -3282,7 +3282,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|砍|kǎn|베다;찍다|他在砍树。|tā zài kǎn shù|그는 나무를 베고 있다.
 6/6|看不起|kàn bu qǐ|깔보다;얕보다|不要看不起别人。|bù yào kàn bù qǐ bié rén|남을 깔보지 마라.
 6/6|看待|kàn dài|대하다;간주하다|你怎么看待这件事？|nǐ zěn me kàn dài zhè jiàn shì|이 일을 어떻게 보세요?
-6/6|看得起|kàn de qǐ|존중하다;중시하다|谢谢你看得起我。|xiè xiè nǐ kàn de qǐ wǒ|저를 좋게 봐 주셔서 감사합니다.
+6/6|看得起|kàn de qǐ|존중하다;중시하다|谢谢你看得起我。|xiè xie nǐ kàn de qǐ wǒ|저를 좋게 봐 주셔서 감사합니다.
 6/6|看好|kàn hǎo|전망을 좋게 보다|大家都看好这支球队。|dà jiā dōu kàn hǎo zhè zhī qiú duì|모두가 이 팀의 전망을 좋게 본다.
 6/6|看似|kàn sì|겉보기에 ~같다|这道题看似简单。|zhè dào tí kàn sì jiǎn dān|이 문제는 겉보기에 간단하다.
 6/6|看中|kàn zhòng|마음에 들다;점찍다|我看中了那件衣服。|wǒ kàn zhòng le nà jiàn yī fu|나는 그 옷이 마음에 들었다.
@@ -3302,7 +3302,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|渴望|kě wàng|갈망하다|他渴望得到认可。|tā kě wàng dé dào rèn kě|그는 인정받기를 갈망한다.
 6/6|客车|kè chē|여객 차량;버스|这辆客车开往北京。|zhè liàng kè chē kāi wǎng běi jīng|이 버스는 베이징행이다.
 6/6|课题|kè tí|과제;연구 주제|他在研究一个新课题。|tā zài yán jiū yī gè xīn kè tí|그는 새 과제를 연구 중이다.
-6/6|肯|kěn|기꺼이 ~하다|他不肯告诉我。|tā bù kěn gào sù wǒ|그는 내게 말하려 하지 않는다.
+6/6|肯|kěn|기꺼이 ~하다|他不肯告诉我。|tā bù kěn gào su wǒ|그는 내게 말하려 하지 않는다.
 6/6|恐惧|kǒng jù|두려워하다;공포|她对黑暗感到恐惧。|tā duì hēi àn gǎn dào kǒng jù|그녀는 어둠에 공포를 느낀다.
 6/6|空地|kòng dì|빈터;공터|孩子们在空地上玩。|hái zi men zài kòng dì shàng wán|아이들이 공터에서 논다.
 6/6|空闲|kòng xián|한가하다;여가|空闲时我喜欢看书。|kòng xián shí wǒ xǐ huan kàn shū|한가할 때 나는 책 읽기를 좋아한다.
@@ -3315,7 +3315,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|酷|kù|멋지다;쿨하다|你的新车真酷。|nǐ de xīn chē zhēn kù|네 새 차 정말 멋지다.
 6/6|夸|kuā|칭찬하다;과장하다|老师夸我进步了。|lǎo shī kuā wǒ jìn bù le|선생님이 내가 늘었다고 칭찬했다.
 6/6|夸奖|kuā jiǎng|칭찬하다|妈妈夸奖了弟弟。|mā ma kuā jiǎng le dì di|엄마가 남동생을 칭찬했다.
-6/6|夸张|kuā zhāng|과장하다|你说得太夸张了。|nǐ shuō dé tài kuā zhāng le|너 말이 너무 과장됐어.
+6/6|夸张|kuā zhāng|과장하다|你说得太夸张了。|nǐ shuō de tài kuā zhāng le|너 말이 너무 과장됐어.
 6/6|会计|kuài jì|회계;회계원|她是公司的会计。|tā shì gōng sī de kuài jì|그녀는 회사의 회계 담당이다.
 6/6|快捷|kuài jié|빠르고 편리하다|网上支付很快捷。|wǎng shàng zhī fù hěn kuài jié|온라인 결제는 빠르고 편리하다.
 6/6|款|kuǎn|금액;양식|这款手机很受欢迎。|zhè kuǎn shǒu jī hěn shòu huān yíng|이 모델 휴대폰은 인기가 많다.
@@ -3335,7 +3335,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|狼|láng|늑대|山里有狼。|shān lǐ yǒu láng|산에는 늑대가 있다.
 6/6|朗读|lǎng dú|낭독하다|请大声朗读课文。|qǐng dà shēng lǎng dú kè wén|본문을 큰 소리로 낭독하세요.
 6/6|劳动力|láo dòng lì|노동력|农村缺少劳动力。|nóng cūn quē shǎo láo dòng lì|농촌은 노동력이 부족하다.
-6/6|老实|lǎo shi|성실하다;솔직하다|他是个老实人。|tā shì gè lǎo shí rén|그는 성실한 사람이다.
+6/6|老实|lǎo shi|성실하다;솔직하다|他是个老实人。|tā shì gè lǎo shi rén|그는 성실한 사람이다.
 6/6|老鼠|lǎo shǔ|쥐|猫在抓老鼠。|māo zài zhuā lǎo shǔ|고양이가 쥐를 잡는다.
 6/6|老太太|lǎo tài tai|할머니;노부인|那位老太太很和气。|nà wèi lǎo tài tài hěn hé qì|그 할머니는 상냥하다.
 6/6|乐于|lè yú|기꺼이 ~하다|他乐于帮助别人。|tā lè yú bāng zhù bié rén|그는 남을 기꺼이 돕는다.
@@ -3387,12 +3387,12 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|轮船|lún chuán|기선;배|我们坐轮船过去。|wǒ men zuò lún chuán guò qù|우리는 배를 타고 건너간다.
 6/6|轮流|lún liú|교대로 하다;번갈아|我们轮流打扫房间。|wǒ men lún liú dǎ sǎo fáng jiān|우리는 번갈아 방을 청소한다.
 6/6|轮椅|lún yǐ|휠체어|爷爷坐在轮椅上。|yé ye zuò zài lún yǐ shàng|할아버지는 휠체어에 앉아 있다.
-6/6|轮子|lún zi|바퀴|这个箱子有四个轮子。|zhè ge xiāng zǐ yǒu sì gè lún zǐ|이 가방에는 바퀴가 네 개 있다.
+6/6|轮子|lún zi|바퀴|这个箱子有四个轮子。|zhè ge xiāng zi yǒu sì gè lún zi|이 가방에는 바퀴가 네 개 있다.
 6/6|论坛|lùn tán|포럼;게시판|他参加了经济论坛。|tā cān jiā le jīng jì lùn tán|그는 경제 포럼에 참석했다.
 6/6|落地|luò dì|착지하다;착륙하다|飞机已经落地了。|fēi jī yǐ jīng luò dì le|비행기가 이미 착륙했다.
 6/6|落后|luò hòu|뒤처지다;낙후되다|我们不能落后。|wǒ men bù néng luò hòu|우리는 뒤처질 수 없다.
-6/6|马虎|mǎ hu|덤벙대다;소홀하다|做作业不能马虎。|zuò zuò yè bù néng mǎ hǔ|숙제를 대충 해서는 안 된다.
-6/6|码头|mǎ tou|부두;선착장|船停在码头。|chuán tíng zài mǎ tóu|배가 부두에 정박해 있다.
+6/6|马虎|mǎ hu|덤벙대다;소홀하다|做作业不能马虎。|zuò zuò yè bù néng mǎ hu|숙제를 대충 해서는 안 된다.
+6/6|码头|mǎ tou|부두;선착장|船停在码头。|chuán tíng zài mǎ tou|배가 부두에 정박해 있다.
 6/6|蚂蚁|mǎ yǐ|개미|地上有很多蚂蚁。|dì shàng yǒu hěn duō mǎ yǐ|땅에 개미가 많다.
 6/6|嘛|ma|당연함을 나타내는 어기조사|有话就说嘛。|yǒu huà jiù shuō ma|할 말 있으면 해.
 6/6|迈|mài|내딛다|他迈开大步向前走。|tā mài kāi dà bù xiàng qián zǒu|그는 큰 걸음을 내디뎌 앞으로 간다.
@@ -3403,7 +3403,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|冒|mào|뿜다;무릅쓰다|他冒着雨去上班。|tā mào zhe yǔ qù shàng bān|그는 비를 무릅쓰고 출근한다.
 6/6|冒险|mào xiǎn|모험하다;위험을 무릅쓰다|他喜欢冒险。|tā xǐ huan mào xiǎn|그는 모험을 좋아한다.
 6/6|贸易|mào yì|무역|两国的贸易发展很快。|liǎng guó de mào yì fā zhǎn hěn kuài|두 나라의 무역은 빠르게 발전한다.
-6/6|眉毛|méi mao|눈썹|她的眉毛很细。|tā de méi máo hěn xì|그녀의 눈썹은 가늘다.
+6/6|眉毛|méi mao|눈썹|她的眉毛很细。|tā de méi mao hěn xì|그녀의 눈썹은 가늘다.
 6/6|梅花|méi huā|매화|梅花在冬天开放。|méi huā zài dōng tiān kāi fàng|매화는 겨울에 핀다.
 6/6|煤|méi|석탄|这里出产很多煤。|zhè lǐ chū chǎn hěn duō méi|이곳은 석탄이 많이 난다.
 6/6|美观|měi guān|보기 좋다;아름답다|这个设计很美观。|zhè ge shè jì hěn měi guān|이 디자인은 보기 좋다.
@@ -3412,7 +3412,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|密|mì|빽빽하다;비밀|这片树林很密。|zhè piàn shù lín hěn mì|이 숲은 빽빽하다.
 6/6|密度|mì dù|밀도|这个城市人口密度很大。|zhè ge chéng shì rén kǒu mì dù hěn dà|이 도시는 인구 밀도가 높다.
 6/6|密集|mì jí|밀집하다;빽빽하다|这里人口很密集。|zhè lǐ rén kǒu hěn mì jí|이곳은 인구가 밀집해 있다.
-6/6|蜜蜂|mì fēng|꿀벌|花上有一只蜜蜂。|huā shang yǒu yì zhī mì fēng|꽃 위에 꿀벌 한 마리가 있다.
+6/6|蜜蜂|mì fēng|꿀벌|花上有一只蜜蜂。|huā shang yǒu yī zhī mì fēng|꽃 위에 꿀벌 한 마리가 있다.
 6/6|棉|mián|면;솜|这件衣服是棉的。|zhè jiàn yī fu shì mián de|이 옷은 면이다.
 6/6|免|miǎn|면하다;면제하다|今天门票全免。|jīn tiān mén piào quán miǎn|오늘은 입장료가 모두 면제다.
 6/6|免税|miǎn shuì|면세하다|这里可以免税购物。|zhè lǐ kě yǐ miǎn shuì gòu wù|여기서는 면세 쇼핑을 할 수 있다.
@@ -3426,9 +3426,9 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|妙|miào|훌륭하다;절묘하다|这个办法真妙。|zhè ge bàn fǎ zhēn miào|이 방법은 정말 절묘하다.
 6/6|灭|miè|(불이) 꺼지다;끄다;없애다|灯灭了。|dēng miè le|불이 꺼졌다.
 6/6|民歌|mín gē|민요|她喜欢唱民歌。|tā xǐ huan chàng mín gē|그녀는 민요 부르기를 좋아한다.
-6/6|民间|mín jiān|민간|这是一个民间故事。|zhè shì yí ge mín jiān gù shi|이것은 민간 설화다.
+6/6|民间|mín jiān|민간|这是一个民间故事。|zhè shì yī ge mín jiān gù shi|이것은 민간 설화다.
 6/6|民俗|mín sú|민속|我们去看民俗表演。|wǒ men qù kàn mín sú biǎo yǎn|우리는 민속 공연을 보러 간다.
-6/6|民宿|mín sù|민박|我们住在一家民宿。|wǒ men zhù zài yì jiā mín sù|우리는 민박집에 묵는다.
+6/6|民宿|mín sù|민박|我们住在一家民宿。|wǒ men zhù zài yī jiā mín sù|우리는 민박집에 묵는다.
 6/6|民众|mín zhòng|민중;대중|民众很支持这个计划。|mín zhòng hěn zhī chí zhè ge jì huà|대중은 이 계획을 지지한다.
 6/6|民主|mín zhǔ|민주;민주적이다|他的做法很民主。|tā de zuò fǎ hěn mín zhǔ|그의 방식은 민주적이다.
 6/6|名额|míng é|정원;인원수|名额已经满了。|míng é yǐ jīng mǎn le|정원이 이미 찼다.
@@ -3443,7 +3443,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|模型|mó xíng|모형;모델|他在做飞机模型。|tā zài zuò fēi jī mó xíng|그는 비행기 모형을 만들고 있다.
 6/6|摩托车|mó tuō chē|오토바이|他骑摩托车上班。|tā qí mó tuō chē shàng bān|그는 오토바이를 타고 출근한다.
 6/6|模样|mú yàng|모습;생김새|他的模样没变。|tā de mú yàng méi biàn|그의 모습은 변하지 않았다.
-6/6|母|mǔ|어미;암컷의|这是一只母鸡。|zhè shì yì zhī mǔ jī|이것은 암탉이다.
+6/6|母|mǔ|어미;암컷의|这是一只母鸡。|zhè shì yī zhī mǔ jī|이것은 암탉이다.
 6/6|母语|mǔ yǔ|모국어|我的母语是韩语。|wǒ de mǔ yǔ shì hán yǔ|내 모국어는 한국어다.
 6/6|木材|mù cái|목재|这些木材很好。|zhè xiē mù cái hěn hǎo|이 목재들은 아주 좋다.
 6/6|目录|mù lù|목록;목차|请先看目录。|qǐng xiān kàn mù lù|먼저 목차를 보세요.
@@ -3465,7 +3465,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|念书|niàn shū|공부하다;책을 읽다|他在北京念书。|tā zài běi jīng niàn shū|그는 베이징에서 공부한다.
 6/6|扭|niǔ|비틀다;돌리다;삐다|我把脚扭了。|wǒ bǎ jiǎo niǔ le|나는 발을 삐었다.
 6/6|农产品|nóng chǎn pǐn|농산물|这里的农产品很新鲜。|zhè lǐ de nóng chǎn pǐn hěn xīn xiān|이곳 농산물은 신선하다.
-6/6|农田|nóng tián|농지;논밭|村外是一片农田。|cūn wài shì yí piàn nóng tián|마을 밖은 온통 논밭이다.
+6/6|农田|nóng tián|농지;논밭|村外是一片农田。|cūn wài shì yī piàn nóng tián|마을 밖은 온통 논밭이다.
 6/6|浓厚|nóng hòu|짙다;(관심이) 크다|他兴趣很浓厚。|tā xìng qù hěn nóng hòu|그는 흥미가 매우 크다.
 6/6|暖|nuǎn|따뜻하다;데우다|天气变暖了。|tiān qì biàn nuǎn le|날씨가 따뜻해졌다.
 6/6|暖气|nuǎn qì|난방;스팀|房间里有暖气。|fáng jiān li yǒu nuǎn qì|방에 난방이 된다.
@@ -3474,31 +3474,31 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|排放|pái fàng|배출하다|工厂不能乱排放污水。|gōng chǎng bù néng luàn pái fàng wū shuǐ|공장은 폐수를 함부로 배출할 수 없다.
 6/6|排练|pái liàn|리허설하다|他们正在排练节目。|tā men zhèng zài pái liàn jié mù|그들은 공연을 연습하고 있다.
 6/6|排名|pái míng|순위;순위를 매기다|他排名第一。|tā pái míng dì yī|그는 순위가 1위다.
-6/6|盘|pán|접시;판|我吃了一盘饺子。|wǒ chī le yì pán jiǎo zi|나는 만두 한 접시를 먹었다.
+6/6|盘|pán|접시;판|我吃了一盘饺子。|wǒ chī le yī pán jiǎo zi|나는 만두 한 접시를 먹었다.
 6/6|盼望|pàn wàng|간절히 바라다|孩子盼望放假。|hái zi pàn wàng fàng jià|아이는 방학을 손꼽아 기다린다.
-6/6|庞大|páng dà|방대하다;거대하다|这是一个庞大的工程。|zhè shì yí ge páng dà de gōng chéng|이것은 거대한 공사다.
+6/6|庞大|páng dà|방대하다;거대하다|这是一个庞大的工程。|zhè shì yī ge páng dà de gōng chéng|이것은 거대한 공사다.
 6/6|抛|pāo|던지다;버리다|他把球抛给我。|tā bǎ qiú pāo gěi wǒ|그는 공을 나에게 던졌다.
-6/6|泡|pào|담그다;우리다;거품|我泡了一杯茶。|wǒ pào le yì bēi chá|나는 차 한 잔을 우렸다.
+6/6|泡|pào|담그다;우리다;거품|我泡了一杯茶。|wǒ pào le yī bēi chá|나는 차 한 잔을 우렸다.
 6/6|培育|péi yù|기르다;재배하다|他们培育了新品种。|tā men péi yù le xīn pǐn zhǒng|그들은 새 품종을 길러 냈다.
 6/6|赔偿|péi cháng|배상하다|公司应该赔偿损失。|gōng sī yīng gāi péi cháng sǔn shī|회사는 손실을 배상해야 한다.
 6/6|佩服|pèi fú|탄복하다;감탄하다|我很佩服你。|wǒ hěn pèi fú nǐ|나는 네가 정말 대단하다고 생각한다.
 6/6|配备|pèi bèi|갖추다;배치하다;장비|车上配备了空调。|chē shang pèi bèi le kōng tiáo|차에 에어컨이 갖춰져 있다.
 6/6|配套|pèi tào|세트로 갖추다|小区的设施很配套。|xiǎo qū de shè shī hěn pèi tào|단지의 시설이 잘 갖춰져 있다.
-6/6|捧|pěng|두 손으로 받쳐 들다|他手里捧着一束花。|tā shǒu li pěng zhe yí shù huā|그는 꽃 한 다발을 받쳐 들고 있다.
+6/6|捧|pěng|두 손으로 받쳐 들다|他手里捧着一束花。|tā shǒu li pěng zhe yī shù huā|그는 꽃 한 다발을 받쳐 들고 있다.
 6/6|碰撞|pèng zhuàng|충돌하다;부딪치다|两辆车发生了碰撞。|liǎng liàng chē fā shēng le pèng zhuàng|차 두 대가 충돌했다.
-6/6|披|pī|걸치다|她披着一件外套。|tā pī zhe yí jiàn wài tào|그녀는 외투를 걸치고 있다.
+6/6|披|pī|걸치다|她披着一件外套。|tā pī zhe yī jiàn wài tào|그녀는 외투를 걸치고 있다.
 6/6|皮|pí|피부;껍질;가죽|香蕉皮别乱扔。|xiāng jiāo pí bié luàn rēng|바나나 껍질을 함부로 버리지 마라.
-6/6|疲劳|pí láo|피로하다;피로|不要疲劳驾驶。|bú yào pí láo jià shǐ|피곤한 상태로 운전하지 마라.
+6/6|疲劳|pí láo|피로하다;피로|不要疲劳驾驶。|bù yào pí láo jià shǐ|피곤한 상태로 운전하지 마라.
 6/6|片刻|piàn kè|잠깐|请等片刻。|qǐng děng piàn kè|잠시만 기다리세요.
 6/6|片面|piàn miàn|일방적이다;단편적이다|你的看法太片面了。|nǐ de kàn fǎ tài piàn miàn le|네 견해는 너무 단편적이다.
 6/6|骗子|piàn zi|사기꾼|那个人是骗子。|nà ge rén shì piàn zi|저 사람은 사기꾼이다.
 6/6|漂|piāo|(물에) 뜨다;떠다니다|树叶漂在水上。|shù yè piāo zài shuǐ shang|나뭇잎이 물 위에 떠 있다.
 6/6|飘|piāo|흩날리다;나부끼다|天上飘着雪花。|tiān shang piāo zhe xuě huā|하늘에 눈송이가 흩날린다.
 6/6|贫困|pín kùn|빈곤하다|政府帮助贫困家庭。|zhèng fǔ bāng zhù pín kùn jiā tíng|정부는 빈곤 가정을 돕는다.
-6/6|频道|pín dào|채널|请换一个频道。|qǐng huàn yí ge pín dào|채널을 바꿔 주세요.
+6/6|频道|pín dào|채널|请换一个频道。|qǐng huàn yī ge pín dào|채널을 바꿔 주세요.
 6/6|频繁|pín fán|빈번하다;잦다|他最近频繁出差。|tā zuì jìn pín fán chū chāi|그는 요즘 출장이 잦다.
 6/6|频率|pín lǜ|빈도;주파수|地震的频率增加了。|dì zhèn de pín lǜ zēng jiā le|지진의 빈도가 늘었다.
-6/6|品尝|pǐn cháng|맛보다;시식하다|请品尝一下。|qǐng pǐn cháng yí xià|한번 맛보세요.
+6/6|品尝|pǐn cháng|맛보다;시식하다|请品尝一下。|qǐng pǐn cháng yī xià|한번 맛보세요.
 6/6|平等|píng děng|평등하다|人人都是平等的。|rén rén dōu shì píng děng de|사람은 누구나 평등하다.
 6/6|平凡|píng fán|평범하다|他过着平凡的生活。|tā guò zhe píng fán de shēng huó|그는 평범한 삶을 살고 있다.
 6/6|平方|píng fāng|제곱|三的平方是九。|sān de píng fāng shì jiǔ|3의 제곱은 9다.
@@ -3506,7 +3506,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|评估|píng gū|평가하다|专家正在评估风险。|zhuān jiā zhèng zài píng gū fēng xiǎn|전문가가 위험을 평가하고 있다.
 6/6|评论|píng lùn|평론하다;댓글;논평|网上有很多评论。|wǎng shang yǒu hěn duō píng lùn|인터넷에 댓글이 많다.
 6/6|评选|píng xuǎn|심사하여 뽑다|大家评选优秀员工。|dà jiā píng xuǎn yōu xiù yuán gōng|모두가 우수 직원을 뽑는다.
-6/6|坡|pō|비탈;언덕|前面是一个大坡。|qián miàn shì yí ge dà pō|앞은 큰 비탈이다.
+6/6|坡|pō|비탈;언덕|前面是一个大坡。|qián miàn shì yī ge dà pō|앞은 큰 비탈이다.
 6/6|泼|pō|(물을) 뿌리다;끼얹다|别往地上泼水。|bié wǎng dì shang pō shuǐ|바닥에 물을 뿌리지 마라.
 6/6|迫切|pò qiè|절박하다;간절하다|我们迫切需要帮助。|wǒ men pò qiè xū yào bāng zhù|우리는 도움이 절실히 필요하다.
 6/6|破产|pò chǎn|파산하다|那家公司破产了。|nà jiā gōng sī pò chǎn le|그 회사는 파산했다.
@@ -3518,7 +3518,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|期限|qī xiàn|기한|期限是三天。|qī xiàn shì sān tiān|기한은 사흘이다.
 6/6|欺骗|qī piàn|속이다;기만하다|你不能欺骗朋友。|nǐ bù néng qī piàn péng you|친구를 속이면 안 된다.
 6/6|齐全|qí quán|완비되어 있다;다 갖추다|这里货物很齐全。|zhè lǐ huò wù hěn qí quán|여기는 물건이 다 갖춰져 있다.
-6/6|其间|qí jiān|그 사이;그 기간|其间他回过一次家。|qí jiān tā huí guo yí cì jiā|그 사이에 그는 집에 한 번 다녀왔다.
+6/6|其间|qí jiān|그 사이;그 기간|其间他回过一次家。|qí jiān tā huí guo yī cì jiā|그 사이에 그는 집에 한 번 다녀왔다.
 6/6|棋子|qí zǐ|장기말;바둑돌|桌上有几个棋子。|zhuō shàng yǒu jǐ gè qí zǐ|탁자에 바둑돌 몇 개가 있다.
 6/6|启动|qǐ dòng|시동을 걸다;시작하다|汽车启动不了。|qì chē qǐ dòng bù liǎo|차 시동이 안 걸린다.
 6/6|启发|qǐ fā|일깨우다;영감|这个故事给我很大启发。|zhè ge gù shi gěi wǒ hěn dà qǐ fā|이 이야기는 내게 큰 깨달음을 주었다.
@@ -3528,10 +3528,10 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|起点|qǐ diǎn|출발점|这里是比赛的起点。|zhè lǐ shì bǐ sài de qǐ diǎn|여기가 경기의 출발점이다.
 6/6|起源|qǐ yuán|기원;기원하다|他研究生命的起源。|tā yán jiū shēng mìng de qǐ yuán|그는 생명의 기원을 연구한다.
 6/6|气氛|qì fēn|분위기|晚会气氛很热烈。|wǎn huì qì fēn hěn rè liè|파티 분위기가 뜨겁다.
-6/6|气体|qì tǐ|기체|氧气是一种气体。|yǎng qì shì yì zhǒng qì tǐ|산소는 기체의 일종이다.
+6/6|气体|qì tǐ|기체|氧气是一种气体。|yǎng qì shì yī zhǒng qì tǐ|산소는 기체의 일종이다.
 6/6|气味|qì wèi|냄새|这种气味很难闻。|zhè zhǒng qì wèi hěn nán wén|이 냄새는 고약하다.
 6/6|气质|qì zhì|기질;분위기;품격|她很有气质。|tā hěn yǒu qì zhì|그녀는 품격이 있다.
-6/6|恰当|qià dàng|알맞다;적절하다|这个词用得不恰当。|zhè ge cí yòng de bú qià dàng|이 단어는 적절하게 쓰이지 않았다.
+6/6|恰当|qià dàng|알맞다;적절하다|这个词用得不恰当。|zhè ge cí yòng de bù qià dàng|이 단어는 적절하게 쓰이지 않았다.
 6/6|恰好|qià hǎo|마침;때마침|我恰好路过这里。|wǒ qià hǎo lù guò zhè lǐ|나는 마침 이곳을 지나갔다.
 6/6|恰恰|qià qià|바로;꼭|事实恰恰相反。|shì shí qià qià xiāng fǎn|사실은 정반대다.
 6/6|千家万户|qiān jiā wàn hù|수많은 가정|手机走进了千家万户。|shǒu jī zǒu jìn le qiān jiā wàn hù|휴대폰은 집집마다 보급되었다.
@@ -3546,7 +3546,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|强化|qiáng huà|강화하다|我们要强化训练。|wǒ men yào qiáng huà xùn liàn|우리는 훈련을 강화해야 한다.
 6/6|强壮|qiáng zhuàng|건장하다;튼튼하다|他身体很强壮。|tā shēn tǐ hěn qiáng zhuàng|그는 몸이 튼튼하다.
 6/6|墙壁|qiáng bì|벽|墙壁是白色的。|qiáng bì shì bái sè de|벽은 흰색이다.
-6/6|强迫|qiǎng pò|강요하다|不要强迫别人。|bú yào qiǎng pò bié rén|남에게 강요하지 마라.
+6/6|强迫|qiǎng pò|강요하다|不要强迫别人。|bù yào qiǎng pò bié rén|남에게 강요하지 마라.
 6/6|桥梁|qiáo liáng|교량;가교|语言是交流的桥梁。|yǔ yán shì jiāo liú de qiáo liáng|언어는 소통의 가교다.
 6/6|瞧|qiáo|보다|你瞧，下雪了。|nǐ qiáo xià xuě le|봐, 눈이 와.
 6/6|巧妙|qiǎo miào|교묘하다;절묘하다|这个设计很巧妙。|zhè ge shè jì hěn qiǎo miào|이 디자인은 절묘하다.
@@ -3562,7 +3562,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|清晨|qīng chén|이른 아침;새벽|清晨空气很好。|qīng chén kōng qì hěn hǎo|이른 아침은 공기가 좋다.
 6/6|清淡|qīng dàn|담백하다|我喜欢清淡的菜。|wǒ xǐ huan qīng dàn de cài|나는 담백한 음식을 좋아한다.
 6/6|清洁|qīng jié|청결하다;청소하다|房间很清洁。|fáng jiān hěn qīng jié|방이 청결하다.
-6/6|清理|qīng lǐ|정리하다;치우다|请清理一下桌子。|qǐng qīng lǐ yí xià zhuō zi|책상을 좀 치워 주세요.
+6/6|清理|qīng lǐ|정리하다;치우다|请清理一下桌子。|qǐng qīng lǐ yī xià zhuō zi|책상을 좀 치워 주세요.
 6/6|清扫|qīng sǎo|청소하다;쓸다|工人在清扫街道。|gōng rén zài qīng sǎo jiē dào|일꾼이 거리를 청소하고 있다.
 6/6|清晰|qīng xī|뚜렷하다;또렷하다|照片很清晰。|zhào piàn hěn qīng xī|사진이 선명하다.
 6/6|清洗|qīng xǐ|깨끗이 씻다;세척하다|水果要清洗干净。|shuǐ guǒ yào qīng xǐ gān jìng|과일은 깨끗이 씻어야 한다.
@@ -3879,7 +3879,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|文献|wén xiàn|문헌|我在查文献。|wǒ zài chá wén xiàn|나는 문헌을 찾고 있다.
 6/6|文艺|wén yì|문예;예술적이다|今晚有文艺演出。|jīn wǎn yǒu wén yì yǎn chū|오늘 밤에 문예 공연이 있다.
 6/6|闻名|wén míng|유명하다|这里以茶闻名。|zhè lǐ yǐ chá wén míng|이곳은 차로 유명하다.
-6/6|乌龟|wū guī|거북|乌龟爬得很慢。|wū guī pá dé hěn màn|거북은 아주 느리게 긴다.
+6/6|乌龟|wū guī|거북|乌龟爬得很慢。|wū guī pá de hěn màn|거북은 아주 느리게 긴다.
 6/6|污水|wū shuǐ|오수;폐수|工厂要处理污水。|gōng chǎng yào chǔ lǐ wū shuǐ|공장은 폐수를 처리해야 한다.
 6/6|无所谓|wú suǒ wèi|상관없다|去哪儿我都无所谓。|qù nǎ ér wǒ dōu wú suǒ wèi|어디에 가든 나는 상관없다.
 6/6|无疑|wú yí|의심할 바 없다|这无疑是个好消息。|zhè wú yí shì gè hǎo xiāo xī|이것은 분명 좋은 소식이다.
@@ -3923,7 +3923,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|相传|xiāng chuán|전해지기를|相传这里住过一位诗人。|xiāng chuán zhè lǐ zhù guò yī wèi shī rén|전해지기를 이곳에 한 시인이 살았다고 한다.
 6/6|相等|xiāng děng|같다;대등하다|这两个数相等。|zhè liǎng gè shù xiāng děng|이 두 수는 같다.
 6/6|相连|xiāng lián|서로 이어지다|两个房间相连。|liǎng gè fáng jiān xiāng lián|두 방은 서로 이어져 있다.
-6/6|相应|xiāng yìng|상응하다|价格提高了，质量也应相应提高。|jià gé tí gāo le zhì liàng yě yìng xiāng yìng tí gāo|가격이 올랐으니 품질도 그에 맞게 높아져야 한다.
+6/6|相应|xiāng yìng|상응하다|价格提高了，质量也应相应提高。|jià gé tí gāo le zhì liàng yě yīng xiāng yìng tí gāo|가격이 올랐으니 품질도 그에 맞게 높아져야 한다.
 6/6|香肠|xiāng cháng|소시지|我早饭吃了香肠。|wǒ zǎo fàn chī le xiāng cháng|나는 아침으로 소시지를 먹었다.
 6/6|香水|xiāng shuǐ|향수|她喜欢这种香水。|tā xǐ huan zhè zhǒng xiāng shuǐ|그녀는 이 향수를 좋아한다.
 6/6|向往|xiàng wǎng|동경하다|我向往自由的生活。|wǒ xiàng wǎng zì yóu de shēng huó|나는 자유로운 삶을 동경한다.
@@ -3935,9 +3935,9 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|消防|xiāo fáng|소방|请不要堵住消防通道。|qǐng bù yào dǔ zhù xiāo fáng tōng dào|소방 통로를 막지 마세요.
 6/6|消耗|xiāo hào|소모하다|跑步消耗很多体力。|pǎo bù xiāo hào hěn duō tǐ lì|달리기는 체력을 많이 소모한다.
 6/6|消灭|xiāo miè|소멸시키다;없애다|我们要消灭害虫。|wǒ men yào xiāo miè hài chóng|우리는 해충을 없애야 한다.
-6/6|小麦|xiǎo mài|밀|这里种小麦。|zhè lǐ zhǒng xiǎo mài|이곳은 밀을 재배한다.
+6/6|小麦|xiǎo mài|밀|这里种小麦。|zhè lǐ zhòng xiǎo mài|이곳은 밀을 재배한다.
 6/6|小气|xiǎo qi|인색하다;쩨쩨하다|他很小气。|tā hěn xiǎo qì|그는 아주 인색하다.
-6/6|小偷儿|xiǎo tōur|도둑;좀도둑|小偷儿被抓住了。|xiǎo tōu ér bèi zhuā zhù le|도둑이 붙잡혔다.
+6/6|小偷儿|xiǎo tōu ér|도둑;좀도둑|小偷儿被抓住了。|xiǎo tōu ér bèi zhuā zhù le|도둑이 붙잡혔다.
 6/6|笑容|xiào róng|웃는 얼굴;미소|她脸上带着笑容。|tā liǎn shàng dài zhe xiào róng|그녀는 얼굴에 미소를 띠고 있다.
 6/6|效应|xiào yìng|효과;반응|这产生了明星效应。|zhè chǎn shēng le míng xīng xiào yìng|이것은 스타 효과를 낳았다.
 6/6|歇|xiē|쉬다|我们歇一会儿吧。|wǒ men xiē yī huì er ba|우리 잠깐 쉬자.
@@ -3951,7 +3951,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|心目|xīn mù|마음속;생각|他是我心目中的英雄。|tā shì wǒ xīn mù zhōng de yīng xióng|그는 내 마음속의 영웅이다.
 6/6|心疼|xīn téng|몹시 아끼다;가슴 아파하다|妈妈很心疼孩子。|mā ma hěn xīn téng hái zi|엄마는 아이를 몹시 안쓰러워한다.
 6/6|心愿|xīn yuàn|소원|这是我的心愿。|zhè shì wǒ de xīn yuàn|이것은 나의 소원이다.
-6/6|心脏|xīn zàng|심장|他心脏不好。|tā xīn zāng bù hǎo|그는 심장이 좋지 않다.
+6/6|心脏|xīn zàng|심장|他心脏不好。|tā xīn zàng bù hǎo|그는 심장이 좋지 않다.
 6/6|新款|xīn kuǎn|신상품;새 스타일|这是今年的新款。|zhè shì jīn nián de xīn kuǎn|이것은 올해 신상품이다.
 6/6|新媒体|xīn méi tǐ|뉴미디어|她做新媒体工作。|tā zuò xīn méi tǐ gōng zuò|그녀는 뉴미디어 일을 한다.
 6/6|新能源|xīn néng yuán|신에너지|新能源汽车很受欢迎。|xīn néng yuán qì chē hěn shòu huān yíng|신에너지 자동차는 인기가 많다.
@@ -3970,8 +3970,8 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|修复|xiū fù|복원하다;수리하다|专家在修复古画。|zhuān jiā zài xiū fù gǔ huà|전문가가 옛 그림을 복원하고 있다.
 6/6|袖子|xiù zi|소매|这件衣服袖子太长。|zhè jiàn yī fu xiù zǐ tài cháng|이 옷은 소매가 너무 길다.
 6/6|许可|xǔ kě|허가하다;허가|未经许可，不得入内。|wèi jīng xǔ kě bù dé rù nèi|허가 없이 들어올 수 없다.
-6/6|叙述|xù shù|서술하다|他叙述了事情的经过。|tā xù shù liǎo shì qíng de jīng guò|그는 일의 경과를 서술했다.
-6/6|旋转|xuán zhuǎn|회전하다|地球在不停地旋转。|dì qiú zài bù tíng dì xuán zhuǎn|지구는 쉬지 않고 회전한다.
+6/6|叙述|xù shù|서술하다|他叙述了事情的经过。|tā xù shù le shì qíng de jīng guò|그는 일의 경과를 서술했다.
+6/6|旋转|xuán zhuǎn|회전하다|地球在不停地旋转。|dì qiú zài bù tíng de xuán zhuǎn|지구는 쉬지 않고 회전한다.
 6/6|选拔|xuǎn bá|선발하다|学校选拔优秀选手。|xué xiào xuǎn bá yōu xiù xuǎn shǒu|학교는 우수한 선수를 선발한다.
 6/6|选修|xuǎn xiū|선택해 수강하다|我选修了法语。|wǒ xuǎn xiū le fǎ yǔ|나는 프랑스어를 선택 수강했다.
 6/6|学会|xué huì|배워서 할 수 있다;학회|我学会了游泳。|wǒ xué huì le yóu yǒng|나는 수영을 배워서 할 수 있게 되었다.
@@ -3994,7 +3994,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|严|yán|엄격하다|老师对我们很严。|lǎo shī duì wǒ men hěn yán|선생님은 우리에게 엄격하시다.
 6/6|严寒|yán hán|혹한;몹시 춥다|他们不怕严寒。|tā men bù pà yán hán|그들은 혹한을 두려워하지 않는다.
 6/6|严禁|yán jìn|엄금하다|车内严禁吸烟。|chē nèi yán jìn xī yān|차 안에서는 흡연을 엄금한다.
-6/6|严厉|yán lì|매섭다;호되다|爸爸严厉地批评了他。|bà ba yán lì dì pī píng le tā|아버지는 그를 호되게 꾸짖었다.
+6/6|严厉|yán lì|매섭다;호되다|爸爸严厉地批评了他。|bà ba yán lì de pī píng le tā|아버지는 그를 호되게 꾸짖었다.
 6/6|言语|yán yǔ|말;언어|他的言语很温和。|tā de yán yǔ hěn wēn hé|그의 말은 온화하다.
 6/6|炎热|yán rè|무덥다|夏天天气炎热。|xià tiān tiān qì yán rè|여름은 날씨가 무덥다.
 6/6|炎症|yán zhèng|염증|这种药可以消除炎症。|zhè zhǒng yào kě yǐ xiāo chú yán zhèng|이 약은 염증을 없앨 수 있다.
@@ -4029,7 +4029,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|一口气|yì kǒu qì|단숨에|他一口气喝完了水。|tā yī kǒu qì hē wán le shuǐ|그는 단숨에 물을 다 마셨다.
 6/6|一流|yì liú|일류|这里的服务是一流的。|zhè lǐ de fú wù shì yī liú de|이곳의 서비스는 일류이다.
 6/6|一律|yí lǜ|일률적으로;모두|迟到者一律不得入场。|chí dào zhě yī lǜ bù dé rù chǎng|지각자는 모두 입장할 수 없다.
-6/6|一模一样|yì mú yí yàng|똑같다|他们俩长得一模一样。|tā men liǎ cháng dé yī mú yī yàng|그 둘은 똑같이 생겼다.
+6/6|一模一样|yì mú yí yàng|똑같다|他们俩长得一模一样。|tā men liǎ zhǎng de yī mú yī yàng|그 둘은 똑같이 생겼다.
 6/6|一身|yì shēn|온몸;(옷) 한 벌|他出了一身汗。|tā chū le yī shēn hàn|그는 온몸에 땀이 났다.
 6/6|一时|yì shí|한동안;순간|我一时想不起来。|wǒ yī shí xiǎng bù qǐ lái|순간 생각이 나지 않는다.
 6/6|一同|yì tóng|함께|我们一同出发。|wǒ men yī tóng chū fā|우리는 함께 출발한다.
@@ -4048,7 +4048,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|遗产|yí chǎn|유산|长城是世界文化遗产。|cháng chéng shì shì jiè wén huà yí chǎn|만리장성은 세계 문화유산이다.
 6/6|遗传|yí chuán|유전하다|这种病会遗传。|zhè zhǒng bìng huì yí chuán|이 병은 유전된다.
 6/6|遗址|yí zhǐ|유적지;옛터|我们参观了古城遗址。|wǒ men cān guān le gǔ chéng yí zhǐ|우리는 옛 성터를 참관했다.
-6/6|疑惑|yí huò|의혹;의아해하다|她疑惑地看着我。|tā yí huò dì kàn zhe wǒ|그녀는 의아한 듯 나를 보았다.
+6/6|疑惑|yí huò|의혹;의아해하다|她疑惑地看着我。|tā yí huò de kàn zhe wǒ|그녀는 의아한 듯 나를 보았다.
 6/6|以便|yǐ biàn|~하기 위하여|请留下电话，以便联系。|qǐng liú xià diàn huà yǐ biàn lián xì|연락할 수 있도록 전화번호를 남겨 주세요.
 6/6|以免|yǐ miǎn|~하지 않도록|早点出发，以免迟到。|zǎo diǎn chū fā yǐ miǎn chí dào|지각하지 않도록 일찍 출발해라.
 6/6|以往|yǐ wǎng|이전;과거|今年和以往不同。|jīn nián hé yǐ wǎng bù tóng|올해는 예전과 다르다.
@@ -4150,7 +4150,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|账单|zhàng dān|계산서;청구서|请把账单给我。|qǐng bǎ zhàng dān gěi wǒ|계산서를 주세요.
 6/6|障碍|zhàng ài|장애;장애물|语言不是障碍。|yǔ yán bù shì zhàng ài|언어는 장애가 아니다.
 6/6|招|zhāo|손짓하다;모집하다|他向我招手。|tā xiàng wǒ zhāo shǒu|그는 나에게 손짓했다.
-6/6|招待|zhāo dài|접대하다;대접하다|他热情地招待客人。|tā rè qíng dì zhāo dài kè rén|그는 손님을 친절히 대접한다.
+6/6|招待|zhāo dài|접대하다;대접하다|他热情地招待客人。|tā rè qíng de zhāo dài kè rén|그는 손님을 친절히 대접한다.
 6/6|招生|zhāo shēng|학생을 모집하다|学校开始招生了。|xué xiào kāi shǐ zhāo shēng le|학교가 신입생 모집을 시작했다.
 6/6|招收|zhāo shōu|(학생·직원을) 모집하다|公司招收新员工。|gōng sī zhāo shōu xīn yuán gōng|회사는 신입 사원을 모집한다.
 6/6|招手|zhāo shǒu|손짓하다;손을 흔들다|她向我们招手。|tā xiàng wǒ men zhāo shǒu|그녀는 우리에게 손을 흔들었다.
@@ -4164,7 +4164,7 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|镇|zhèn|(행정 단위) 진;읍|他住在一个小镇。|tā zhù zài yī gè xiǎo zhèn|그는 작은 읍에 산다.
 6/6|争吵|zhēng chǎo|말다툼하다|他们又争吵起来了。|tā men yòu zhēng chǎo qǐ lái le|그들은 또 말다툼을 시작했다.
 6/6|争夺|zhēng duó|쟁탈하다;다투다|两队争夺冠军。|liǎng duì zhēng duó guàn jūn|두 팀이 우승을 다툰다.
-6/6|争论|zhēng lùn|논쟁하다|大家争论得很激烈。|dà jiā zhēng lùn dé hěn jī liè|모두가 격렬하게 논쟁한다.
+6/6|争论|zhēng lùn|논쟁하다|大家争论得很激烈。|dà jiā zhēng lùn de hěn jī liè|모두가 격렬하게 논쟁한다.
 6/6|争议|zhēng yì|논란;쟁의|这个问题有争议。|zhè ge wèn tí yǒu zhēng yì|이 문제는 논란이 있다.
 6/6|征求|zhēng qiú|(의견을) 구하다|我想征求你的意见。|wǒ xiǎng zhēng qiú nǐ de yì jiàn|네 의견을 구하고 싶다.
 6/6|睁|zhēng|눈을 뜨다|他睁开了眼睛。|tā zhēng kāi le yǎn jīng|그는 눈을 떴다.
@@ -4238,14 +4238,14 @@ import{a as e,c as t,d as n,f as r,g as i,h as a,i as o,l as s,n as c,r as l,s a
 6/6|专利|zhuān lì|특허|他申请了专利。|tā shēn qǐng le zhuān lì|그는 특허를 신청했다.
 6/6|专题|zhuān tí|특정 주제;특집|电视台做了一期专题节目。|diàn shì tái zuò le yī qī zhuān tí jié mù|방송국이 특집 프로그램을 만들었다.
 6/6|专用|zhuān yòng|전용의|这是员工专用电梯。|zhè shì yuán gōng zhuān yòng diàn tī|이것은 직원 전용 엘리베이터이다.
-6/6|专注|zhuān zhù|집중하다;전념하다|他专注地看书。|tā zhuān zhù dì kàn shū|그는 집중해서 책을 본다.
+6/6|专注|zhuān zhù|집중하다;전념하다|他专注地看书。|tā zhuān zhù de kàn shū|그는 집중해서 책을 본다.
 6/6|转换|zhuǎn huàn|전환하다|请转换一下话题。|qǐng zhuǎn huàn yī xià huà tí|화제를 바꿔 주세요.
 6/6|转交|zhuǎn jiāo|전해 주다|请把这封信转交给他。|qǐng bǎ zhè fēng xìn zhuǎn jiāo gěi tā|이 편지를 그에게 전해 주세요.
 6/6|转让|zhuǎn ràng|양도하다|这家店要转让。|zhè jiā diàn yào zhuǎn ràng|이 가게는 양도할 예정이다.
 6/6|转身|zhuǎn shēn|몸을 돌리다|他转身走了。|tā zhuǎn shēn zǒu le|그는 돌아서서 가 버렸다.
 6/6|转移|zhuǎn yí|옮기다;이동시키다|他想转移话题。|tā xiǎng zhuǎn yí huà tí|그는 화제를 돌리려 한다.
 6/6|转动|zhuàn dòng|돌다;회전하다|风车在转动。|fēng chē zài zhuàn dòng|풍차가 돌고 있다.
-6/6|庄稼|zhuāng jia|농작물|今年庄稼长得很好。|jīn nián zhuāng jia cháng dé hěn hǎo|올해는 농작물이 잘 자랐다.
+6/6|庄稼|zhuāng jia|농작물|今年庄稼长得很好。|jīn nián zhuāng jia zhǎng de hěn hǎo|올해는 농작물이 잘 자랐다.
 6/6|装备|zhuāng bèi|장비;갖추다|登山装备很重要。|dēng shān zhuāng bèi hěn zhòng yào|등산 장비는 중요하다.
 6/6|追究|zhuī jiū|추궁하다|公司要追究他的责任。|gōng sī yào zhuī jiū tā de zé rèn|회사는 그의 책임을 추궁하려 한다.
 6/6|捉|zhuō|잡다;붙잡다|猫会捉老鼠。|māo huì zhuō lǎo shǔ|고양이는 쥐를 잡는다.
